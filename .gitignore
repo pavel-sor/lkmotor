@@ -1,0 +1,69 @@
+# ===== Node =====
+node_modules/
+dist/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ===== Сборка Vite =====
+dist/
+.vite/
+
+# ===== Переменные окружения =====
+.env
+.env.*
+!.env.example
+
+# ===== Данные приложения (SQLite) =====
+data/*.db
+data/*.db-shm
+data/*.db-wal
+data/news-data.json
+
+# ===== Логи безопасности =====
+data/logs/
+logs/
+*.log
+
+# ===== Генерируемые статьи и картинки =====
+# Раскомментируй строки ниже, если НЕ хочешь версионировать
+# новости и загруженные картинки в git:
+# news/*.html
+# public/img/news-*
+
+# ===== Резервные копии =====
+*.bak
+*.bak.*
+package.json.bak
+package-lock.json.bak
+
+# ===== Тестовые артефакты =====
+fake.jpg
+fake-image.jpg
+real.png
+real.jpg
+
+# ===== Бэкапы БД вручную =====
+backup/
+backups/
+
+# ===== Редакторы и ОС =====
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Cookies и экспорты
+cookies.txt
+*.csv
+
+# Случайные артефакты
+node

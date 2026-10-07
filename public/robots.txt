@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Allow: /privacy.html
+Allow: /terms.html
+Disallow: /api/
+Disallow: /admin/
+Disallow: /app.html
+
+Sitemap: https://lkmotor.ru/sitemap.xml

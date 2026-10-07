@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход в личный кабинет — ООО «ЛК-Мотор»</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="/src/theme.css" />
+    <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self';
+    script-src 'self' 'unsafe-inline';
+    style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com;
+    font-src 'self' https://cdnjs.cloudflare.com https://fonts.gstatic.com;
+    img-src 'self' data:;
+    connect-src 'self';
+">
+</head>
+
+<body class="login-page">
+
+    <div class="login-container">
+        <div class="login-nav-links">
+            <a href="../index.html" class="btn-back-site">
+                <i class="fas fa-arrow-left"></i> На сайт
+            </a>
+        </div>
+
+        <div class="auth-card">
+            <form id="loginForm" class="auth-form active">
+                <h2>Вход в личный кабинет</h2>
+                <p class="auth-sub">Регистрация отключена. Логин и пароль выдаются администратором компании.</p>
+
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="loginUsername" placeholder="Логин клиента или администратора" required
+                        autocomplete="username">
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="loginPassword" placeholder="Пароль" required
+                        autocomplete="current-password">
+                </div>
+                <button type="submit" class="btn-auth">
+                    <i class="fas fa-sign-in-alt"></i> Войти в кабинет
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast" id="authToast"></div>
+
+    <script type="module" src="/admin/admin.js"></script>
+</body>
+
+</html>

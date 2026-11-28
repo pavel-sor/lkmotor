@@ -6,7 +6,7 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-# ===== Сборка (если понадобится) =====
+# ===== Сборка =====
 dist/
 
 # ===== Переменные окружения =====
@@ -22,7 +22,6 @@ data/logs/
 data/news-data.json
 
 # ===== Логи безопасности =====
-data/logs/
 logs/
 *.log
 

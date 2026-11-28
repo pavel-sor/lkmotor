@@ -48,4 +48,5 @@ cookies.txt
 *.cookie
 
 # ===== Локальные артефакты =====
-*.local
+*.local"public/img/logo_with_flame.gif" 
+"public/img/logo_with_flame.apng" 

@@ -1,9 +1,17 @@
 User-agent: *
 Allow: /
-Allow: /privacy.html
-Allow: /terms.html
+
+# Служебные разделы
 Disallow: /api/
-Disallow: /admin/
+Disallow: /data/
 Disallow: /app.html
+Disallow: /news-data.json
+Disallow: /footer.html
+
+# Убираем дубли с UTM-метками
+Disallow: /*?utm_
+Disallow: /*?from=
+Disallow: /*?ref=
 
 Sitemap: https://lkmotor.ru/sitemap.xml
+Host: https://lkmotor.ru

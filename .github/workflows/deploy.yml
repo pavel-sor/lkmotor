@@ -1,0 +1,31 @@
+name: Deploy to Beget VPS
+
+on:
+  push:
+    branches: [ main ] # Или master, в зависимости от вашей ветки
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          script: |
+            # Перейдите в папку проекта на сервере
+            cd /var/www/my-lk-app
+            
+            # Обновите код из GitHub
+            git pull origin main
+            
+            # Установите зависимости (если нужно)
+            npm install --production
+            
+            # Перезапустите приложение (если используете PM2)
+            pm2 restart my-lk-app || pm2 start server.js --name "my-lk-app"

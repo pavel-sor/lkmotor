@@ -5,11 +5,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>Оптовые поставки топлива, СУГ и перевозка опасных грузов ДОПОГ — ООО «ЛК-Мотор»</title>
+  <title>Оптовые поставки нефтепродуктов и перевозка по ДОПОГ — ЛК-Мотор</title>
   <meta name="description"
-    content="Оптовые поставки дизельного топлива Евро-5, СУГ, СПБТ, ПБА и ШФЛУ от производителя. Доставка собственным парком бензовозов и газовозов по ДОПОГ/ADR точно в срок. ☎ 8 (846) 300-20-20." />
-  <meta name="keywords"
-    content="поставка СУГ оптом, дизельное топливо евро-5 оптом, перевозка опасных грузов допог, купить спбт пба, доставка шфлу, лк-мотор самара" />
+    content="Оптовые поставки дизельного топлива Евро-5, СУГ, СПБТ и ШФЛУ. Доставка собственным автопарком по ДОПОГ точно в срок. Звоните: +7 (846) 300-20-20." />
   <link rel="canonical" href="https://lkmotor.ru/" />
 
   <link rel="icon" type="image/png" href="/img/Vector.png" />
@@ -23,53 +21,49 @@
   <link rel="stylesheet" href="/src/style.css" />
   <link rel="stylesheet" href="/src/hero.css" />
   <link rel="stylesheet" href="/src/news.css" />
+  <link rel="stylesheet" href="/src/faq.css" />
   <link rel="stylesheet" href="/src/vacancies.css" />
+  <link rel="stylesheet" href="/src/footer.css">
   <link rel="stylesheet" href="/src/privacy-banner.css" />
-
-  <!-- Некритичные — асинхронно -->
-  <link rel="stylesheet" href="/src/footer.css" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="/src/scroll-to-top.css" />
+  <link rel="stylesheet" href="/src/chat-widget.css" />
 
   <!-- Fallback для старых браузеров без JS -->
   <noscript>
     <link rel="stylesheet" href="/src/fonts.css">
+    <link rel="stylesheet" href="/vendor/fontawesome.min.css" />
     <link rel="stylesheet" href="/src/theme.css">
     <link rel="stylesheet" href="/src/header.css">
     <link rel="stylesheet" href="/src/style.css">
     <link rel="stylesheet" href="/src/hero.css">
     <link rel="stylesheet" href="/src/news.css">
     <link rel="stylesheet" href="/src/about.css">
+    <link rel="stylesheet" href="/src/faq.css">
     <link rel="stylesheet" href="/src/vacancies.css">
-    <link rel="stylesheet" href="/src/footer.css">
     <link rel="stylesheet" href="/src/privacy-banner.css">
+    <link rel="stylesheet" href="/src/scroll-to-top.css" />
+    <link rel="stylesheet" href="/src/chat-widget.css" />
+
   </noscript>
 
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
-    crossorigin="anonymous" referrerpolicy="no-referrer" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="/vendor/fontawesome.min.css" />
 
-  <meta http-equiv="Content-Security-Policy" content="
-    default-src 'self';
-    script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://mc.yandex.ru;
-    style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com;
-    font-src 'self' https://cdnjs.cloudflare.com https://fonts.gstatic.com;
-    img-src 'self' data: https://mc.yandex.ru;
-    media-src 'self' data: blob:;
-    connect-src 'self' blob: data: https://mc.yandex.ru https://cdn.jsdelivr.net;
-    frame-src 'self' https://mc.yandex.ru;
-  ">
   <meta name="format-detection" content="telephone=no">
 
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <!-- Importmap для Three.js (голые спецификаторы → реальные пути) -->
+  <script type="importmap">
+{
+  "imports": {
+    "three": "/vendor/three/build/three.module.js",
+    "three/addons/": "/vendor/three/examples/jsm/"
+  }
+}
+  </script>
+
+  <script src="/vendor/purify.min.js" defer></script>
+
   <meta name="yandex-verification" content="4d00ebc7656a0ebd" />
 
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-      }
-    }
-  </script>
 </head>
 
 <body>
@@ -91,7 +85,10 @@
         <button class="header-warning-btn" id="headerWarningBtn" aria-label="Осторожно, мошенники" type="button">
           <i class="fas fa-exclamation-triangle"></i>
         </button>
-
+        <a href="tel:+78463002020" class="header-phone-btn" title="Позвонить: +7 (846) 300 20 20"
+          aria-label="Позвонить">
+          <i class="fas fa-phone-alt"></i>
+        </a>
         <div class="about-burger-wrap" id="aboutBurgerWrap">
           <button class="about-burger-btn" id="aboutBurgerBtn" aria-label="Меню О нас" type="button">
             <span class="burger-lines">
@@ -114,7 +111,7 @@
 
       <!-- Правая часть: Вход в личный кабинет -->
       <div class="header-right">
-        <a href="/admin/login.html" class="header-login" title="Вход в личный кабинет">
+        <a href="https://admin.lkmotor.ru/admin/login.html" class="header-login" title="Вход в личный кабинет">
           <i class="fas fa-user"></i>
         </a>
       </div>
@@ -122,269 +119,621 @@
     </div>
   </header>
 
-  <!-- ===== ГЛАВНЫЙ ЭКРАН: ШЕЙДЕРНЫЙ ОГОНЬ + 3D-ЛОГОТИП + КОНТЕНТ ===== -->
-  <section class="hero-gas-section">
-    <!-- <canvas id="flameCanvas" class="gas-flame-canvas"></canvas> -->
-    <!-- <canvas id="logo3dCanvas" class="gas-3d-canvas"></canvas> -->
+  <!-- ===== ОСНОВНОЙ КОНТЕНТ ===== -->
+  <main>
 
-    <video class="hero-bg-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
-      <source src="/img/logo_with_flame.webm" type="video/webm">
-    </video>
+    <!-- ===== ГЛАВНЫЙ ЭКРАН: ШЕЙДЕРНЫЙ ОГОНЬ + 3D-ЛОГОТИП + КОНТЕНТ ===== -->
+    <section class="hero-gas-section">
+
+      <video class="hero-bg-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+        <source src="/img/logo_with_flame.webm" type="video/webm">
+      </video>
 
 
-    <div class="hero-gas-content">
-      <div class="container hero-container">
+      <div class="hero-gas-content">
+        <div class="container hero-container">
 
-        <div class="hero-text-block">
-          <h1 class="hero-title">
-            <span class="title-line">Оптовая поставка нефтепродуктов</span>
-            <span class="title-line">Перевозка опасных грузов</span>
-          </h1>
-          <div class="hero-btn-wrap">
-            <button type="button" class="save-btn hero-consult-btn">
-              Консультация <i class="fas fa-arrow-right"></i>
+          <div class="hero-text-block">
+            <h1 class="hero-title">
+              <span class="title-line">Оптовые поставки нефтепродуктов</span>
+              <span class="title-line">и перевозка опасных грузов по ДОПОГ</span>
+            </h1>
+            <div class="hero-btn-wrap">
+              <button type="button" class="hero-consult-btn">
+                Консультация <i class="fas fa-arrow-right"></i>
+              </button>
+            </div>
+            <p class="hero-subtitle">Надежный партнер с многолетним опытом</p>
+          </div>
+
+          <div class="hero-consult-card">
+            <span class="consult-badge"><i class="fas fa-headset"></i> Консультация</span>
+            <div class="consult-phones">
+              <a href="tel:+78463002020" class="hero-phone-link">
+                <i class="fas fa-phone-alt"></i> +7 (846) 300 20 20
+              </a>
+              <a href="tel:+79171690779" class="hero-phone-link">
+                <i class="fas fa-phone-alt"></i> +7 (917) 169 07 79
+              </a>
+              <a href="https://max.ru/u/f9LHodD0cOLJsu7I5qMBD4KpgdolJTNvL5m5hU5b4zmCQ5YHE50YPodtfIc" target="_blank"
+                rel="noopener noreferrer" class="hero-phone-link consult-social-link">
+                <span class="max-icon"></span> Написать в МАКС
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-mirror-actions">
+            <a href="#services-transport" class="mirror-btn mirror-btn-left">
+              <span>Перевозка</span>
+              <i class="fas fa-chevron-down"></i>
+            </a>
+            <a href="#services-supply" class="mirror-btn mirror-btn-right">
+              <span>Поставка</span>
+              <i class="fas fa-chevron-down"></i>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== СЕКЦИЯ 1: ПЕРЕВОЗКА ===== -->
+    <section id="services-transport" class="transport-section">
+      <div class="wrap">
+        <div class="transport-container">
+
+          <div class="transport-info">
+            <h2 class="transport-title">Надежная перевозка опасных грузов</h2>
+            <p class="transport-subtitle">Доверяйте доставку профессионалам с проверенным репутацией опытом</p>
+
+            <ul class="features-list">
+              <li class="feature-item">
+                <div class="feature-icon">10+</div>
+                <div class="feature-text">
+                  <strong>Более 10 лет на рынке</strong>
+                  <span>Многолетний опыт успешных перевозок по всей стране</span>
+                </div>
+              </li>
+              <li class="feature-item">
+                <div class="feature-icon">98%</div>
+                <div class="feature-text">
+                  <strong>98% выполненных доставок в срок</strong>
+                  <span>Строгий контроль сроков и сохранности груза</span>
+                </div>
+              </li>
+              <li class="feature-item">
+                <div class="feature-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </div>
+                <div class="feature-text">
+                  <strong>Транспортный баланс</strong>
+                  <span>Оптимальные маршруты и быстрая подача транспорта</span>
+                </div>
+              </li>
+              <li class="feature-item">
+                <div class="feature-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                  </svg>
+                </div>
+                <div class="feature-text">
+                  <strong>Гибкие условия договора</strong>
+                  <span>Подбор индивидуальных условий под ваши задачи</span>
+                </div>
+              </li>
+              <li class="feature-item">
+                <div class="feature-icon">15м</div>
+                <div class="feature-text">
+                  <strong>Обработка заявок за 15 минут</strong>
+                  <span>Оперативный расчет стоимости и консультация менеджера</span>
+                </div>
+              </li>
+              <li class="feature-item">
+                <div class="feature-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                  </svg>
+                </div>
+                <div class="feature-text">
+                  <strong>Индивидуальный подход</strong>
+                  <span>Персональный менеджер для каждого клиента</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="transport-banner-wrapper">
+            <div class="transport-banner-card">
+              <img src="/img/avto.webp" alt="ЛК-Мотор" class="transport-banner-img">
+              <div class="transport-banner-content">
+                <h3>Нужен расчет стоимости?</h3>
+                <p>Оставьте заявку, и наш менеджер свяжется с вами в течение 15 минут</p>
+                <button type="button" class="btn-submit open-consult-modal">
+                  Получить предложение <i class="fas fa-arrow-right" style="margin-left: 8px;"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== СЕКЦИЯ 2: ПОСТАВКА ===== -->
+    <section id="services-supply" class="transport-section supply-section">
+      <div class="wrap">
+        <div class="transport-container">
+
+          <div class="transport-info">
+            <h2 class="transport-title">Оптовые поставки нефтепродуктов и СУГ</h2>
+            <p class="transport-subtitle">Прямые поставки СПБТ, ПБА, ШФЛУ и дизельного топлива Евро-5 от производителя
+            </p>
+
+            <ul class="features-list">
+              <li class="feature-item">
+                <div class="feature-icon"><i class="fas fa-certificate"></i></div>
+                <div class="feature-text">
+                  <strong>Качество ГОСТ и Евро-5</strong>
+                  <span>Паспорта качества завода-изготовителя с каждой партией</span>
+                </div>
+              </li>
+              <li class="feature-item">
+                <div class="feature-icon"><i class="fas fa-truck-moving"></i></div>
+                <div class="feature-text">
+                  <strong>Собственный парк газовозов</strong>
+                  <span>Оперативная отгрузка и доставка собственными бензовозами и газовозами</span>
+                </div>
+              </li>
+              <li class="feature-item">
+                <div class="feature-icon"><i class="fas fa-handshake"></i></div>
+                <div class="feature-text">
+                  <strong>Прямые контракты</strong>
+                  <span>Работаем напрямую с НПЗ и ГПЗ без посредников и наценок</span>
+                </div>
+              </li>
+              <li class="feature-item">
+                <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                <div class="feature-text">
+                  <strong>Выгодные оптовые цены</strong>
+                  <span>Гибкая шкала скидок в зависимости от объема партии</span>
+                </div>
+              </li>
+              <li class="feature-item">
+                <div class="feature-icon">24/7</div>
+                <div class="feature-text">
+                  <strong>Бесперебойное снабжение</strong>
+                  <span>Регулярные графики поставок для производств, АГЗС и предприятий</span>
+                </div>
+              </li>
+              <li class="feature-item">
+                <div class="feature-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+                <div class="feature-text">
+                  <strong>Отсрочка платежа</strong>
+                  <span>Возможность индивидуальных условий оплаты для постоянных клиентов</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="transport-banner-wrapper">
+            <div class="transport-banner-card">
+              <img src="/img/avto.webp" alt="Поставка топлива" class="transport-banner-img">
+              <div class="transport-banner-content">
+                <h3>Нужен расчет поставки топлива?</h3>
+                <p>Оставьте заявку, и мы подготовим коммерческое предложение в течение 15 минут</p>
+                <button type="button" class="btn-submit open-supply-modal">
+                  Получить предложение <i class="fas fa-arrow-right" style="margin-left: 8px;"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== СЕКЦИЯ: НОВОСТИ ===== -->
+    <section class="news-section" id="news">
+      <div class="wrap">
+        <div class="news-header-wrap">
+          <div class="subtitle-tag">Отраслевой блог</div>
+          <h2 class="title">Новости</h2>
+          <p class="desc">Актуальные изменения законодательства, правила ДОПОГ и аналитика рынка поставок СУГ и светлых
+            нефтепродуктов</p>
+        </div>
+
+        <div class="news-slider-wrapper">
+          <div class="news-grid" id="homeNewsGrid"></div>
+        </div>
+
+        <div class="news-mirror-banner">
+          <canvas id="newsFlameCanvas" class="news-flame-canvas"></canvas>
+          <div class="news-mirror-content">
+            <a href="/news.html" class="news-mirror-btn">
+              <span>Посмотреть все новости</span>
+              <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== СЕКЦИЯ: ЧАВО ===== -->
+    <section class="faq-section" id="faq">
+      <div class="wrap">
+        <div class="news-header-wrap">
+          <div class="subtitle-tag">Частые вопросы</div>
+          <h2 class="title">Ответы на важные вопросы</h2>
+        </div>
+        <!-- Кнопка-шторка -->
+        <div class="faq-controls">
+          <button type="button" id="faqToggleAllBtn" class="faq-toggle-all-btn">
+            <!-- Текст подставится через JS -->
+          </button>
+        </div>
+        <div class="faq-list is-hidden" id="faqList">
+
+          <!-- ===== Блок 1: Условия работы ===== -->
+
+          <details class="faq-item" open>
+            <summary class="faq-question">
+              <span>Как стать вашим клиентом?</span>
+              <i class="fas fa-chevron-down faq-chevron"></i>
+            </summary>
+            <div class="faq-answer">
+              <p>Четыре шага: (1) оставьте заявку через форму на сайте или позвоните по телефону <a
+                  href="tel:+78463002020">+7 (846) 300-20-20</a>; (2) менеджер уточнит потребности и подготовит
+                коммерческое предложение; (3) согласуем условия, подписываем договор; (4) открываем доступ в личный
+                кабинет для подачи заявок на отгрузку. Условия работы и заявки рассматриваются индивидуально.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" open>
+            <summary class="faq-question">
+              <span>Какие условия оплаты? Есть ли отсрочка?</span>
+              <i class="fas fa-chevron-down faq-chevron"></i>
+            </summary>
+            <div class="faq-answer">
+              <p>Работаем <strong>с НДС</strong> и предоставляем полный пакет закрывающих документов: УПД, счёт-фактура,
+                транспортная накладная (в том числе электронная). Формы оплаты: предоплата и <strong>отсрочка
+                  платежа</strong> для постоянных клиентов. Условия отсрочки (срок, обеспечение) определяются
+                индивидуально и зависят от объёмов поставок и истории сотрудничества. Перед предоставлением отсрочки
+                проводится проверка контрагента.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" open>
+            <summary class="faq-question">
+              <span>Как рассчитывается цена? Фиксируется ли она?</span>
+              <i class="fas fa-chevron-down faq-chevron"></i>
+            </summary>
+            <div class="faq-answer">
+              <p>Цена зависит от четырёх факторов: объём партии, базис поставки, условия оплаты и текущая рыночная
+                конъюнктура (биржевые индикаторы). В зависимости от вида договора фиксируется цена, скидка и иные
+                условия
+                сделки. <strong>Все цены указаны с НДС.</strong> Для долгосрочных контрактов возможна фиксация цены на
+                согласованный период.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" open>
+            <summary class="faq-question">
+              <span>Работаете ли вы с юридическими лицами и ИП?</span>
+              <i class="fas fa-chevron-down faq-chevron"></i>
+            </summary>
+            <div class="faq-answer">
+              <p>Да. ООО «ЛК-Мотор» работает только с юридическими лицами и индивидуальными предпринимателями по
+                договору
+                перевозки и договору купли-продажи/поставки. <strong>Работаем с НДС</strong> — предоставляем полный
+                пакет
+                закрывающих документов (УПД, счета-фактуры). Заключаем как долгосрочные контракты, так и разовые сделки.
+                Для постоянных клиентов доступна отсрочка платежа.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" open>
+            <summary class="faq-question">
+              <span>Какой минимальный объём поставки?</span>
+              <i class="fas fa-chevron-down faq-chevron"></i>
+            </summary>
+            <div class="faq-answer">
+              <p>Минимальный объём поставки — <strong>от 20 тонн</strong> или <strong>от 40 м³</strong> (в зависимости
+                от
+                вида продукции и единицы измерения). Для постоянных клиентов возможны индивидуальные условия. Точный
+                объём
+                подтверждает персональный менеджер при согласовании заявки.</p>
+            </div>
+          </details>
+
+          <!-- ===== Блок 3: Логистика ===== -->
+
+          <details class="faq-item" open>
+            <summary class="faq-question">
+              <span>Есть ли у вас собственный автопарк?</span>
+              <i class="fas fa-chevron-down faq-chevron"></i>
+            </summary>
+            <div class="faq-answer">
+              <p>Да. ООО «ЛК-Мотор» располагает собственным парком специализированных транспортных средств для перевозки
+                опасных грузов, оснащённых системами навигации ГЛОНАСС/GPS и контроля безопасности. Современная техника
+                и
+                квалифицированные водители с действующими свидетельствами ДОПОГ позволяют гарантировать безопасный,
+                своевременный и полностью автономный вывоз продукции. Это делает компанию надёжным партнёром для работы
+                на
+                условиях самовывоза.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" open>
+            <summary class="faq-question">
+              <span>Какие сроки доставки?</span>
+              <i class="fas fa-chevron-down faq-chevron"></i>
+            </summary>
+            <div class="faq-answer">
+              <p>По Самарской области — от 1 рабочего дня (в зависимости от расстояния). По России — от 2 до 7 дней в
+                зависимости от региона и удалённости базиса отгрузки. Точный срок менеджер подтверждает при согласовании
+                заявки. Срочные отгрузки — круглосуточно через дежурного менеджера.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" open>
+            <summary class="faq-question">
+              <span>Как вы обеспечиваете безопасность при перевозке опасных грузов?</span>
+              <i class="fas fa-chevron-down faq-chevron"></i>
+            </summary>
+            <div class="faq-answer">
+              <p>Соблюдаем требования ДОПОГ/ADR в полном объёме: специально оборудованный транспорт с соответствующей
+                маркировкой, водители со свидетельствами ДОПОГ, средства пожаротушения и нейтрализации, постоянный
+                мониторинг маршрута, круглосуточное сопровождение. Все ТС проходят регулярный техосмотр и предрейсовый
+                контроль.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" open>
+            <summary class="faq-question">
+              <span>Работаете ли вы по ДОПОГ/ADR?</span>
+              <i class="fas fa-chevron-down faq-chevron"></i>
+            </summary>
+            <div class="faq-answer">
+              <p>Да. Перевозка опасных грузов осуществляется в строгом соответствии с Европейским соглашением о
+                международной дорожной перевозке опасных грузов (ДОПОГ/ADR) и российскими правилами перевозки опасных
+                грузов автомобильным транспортом. Все водители и транспорт имеют необходимые допуски и свидетельства.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item" open>
+            <summary class="faq-question">
+              <span>Что такое «базис поставки» и какие они бывают?</span>
+              <i class="fas fa-chevron-down faq-chevron"></i>
+            </summary>
+            <div class="faq-answer">
+              <p>Базис поставки — это место передачи продукции от поставщика к покупателю, где переходят права
+                собственности и риски. Основные варианты: самовывоз со склада или завода-изготовителя, доставка до
+                адреса
+                клиента. Базис фиксируется в договоре и спецификации к каждой партии.</p>
+            </div>
+          </details>
+
+          <!-- ===== Блок 3: Продукция и качество ===== -->
+
+          <details class="faq-item" open>
+            <summary class="faq-question">
+              <span>Какие виды топлива вы поставляете оптом?</span>
+              <i class="fas fa-chevron-down faq-chevron"></i>
+            </summary>
+            <div class="faq-answer">
+              <p>ООО «ЛК-Мотор» поставляет оптом: СУГ (пропан-бутан), СПБТ по ГОСТ Р 52087-2018, ПБА (пропан-бутан
+                автомобильный), ШФЛУ, дизельное топливо класса Евро-5, бензины АИ-92 и АИ-95, газовый конденсат.
+                Поставки
+                идут напрямую с НПЗ и ГПЗ без посредников. Полный перечень с условиями — в коммерческом предложении.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" open>
+            <summary class="faq-question">
+              <span>Соответствует ли ваша продукция ГОСТ и Евро-5?</span>
+              <i class="fas fa-chevron-down faq-chevron"></i>
+            </summary>
+            <div class="faq-answer">
+              <p>Да. Дизельное топливо соответствует классу экологической безопасности Евро-5. СУГ и СПБТ — ГОСТ Р
+                52087-2018. Бензины — ГОСТ 32513-2013. Каждая партия сопровождается паспортом качества
+                завода-изготовителя. Продукция отгружается напрямую с НПЗ и ГПЗ.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" open>
+            <summary class="faq-question">
+              <span>Какие документы на качество вы предоставляете?</span>
+              <i class="fas fa-chevron-down faq-chevron"></i>
+            </summary>
+            <div class="faq-answer">
+              <p>На каждую партию: паспорт качества завода-изготовителя и сертификаты соответствия (для продукции,
+                подлежащей обязательной сертификации). По запросу клиента — акт отбора проб и протокол испытаний из
+                аккредитованной лаборатории. Все документы передаются вместе с товарно-транспортной накладной.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" open>
+            <summary class="faq-question">
+              <span>Как проверяется качество топлива перед отгрузкой?</span>
+              <i class="fas fa-chevron-down faq-chevron"></i>
+            </summary>
+            <div class="faq-answer">
+              <p>Контроль проходит на НПЗ/ГПЗ с оформлением паспорта качества: проверяется соответствие партии
+                заявленным
+                характеристикам, отбор проб фиксируется актом. По запросу клиента возможна независимая экспертиза в
+                аккредитованной лаборатории.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" open>
+            <summary class="faq-question">
+              <span>Что такое ШФЛУ и СПБТ? В чём разница?</span>
+              <i class="fas fa-chevron-down faq-chevron"></i>
+            </summary>
+            <div class="faq-answer">
+              <p><strong>ШФЛУ</strong> — широкая фракция лёгких углеводородов, продукт переработки попутного нефтяного
+                газа. Используется как сырьё для газоперерабатывающих заводов и нефтехимии. <strong>СПБТ</strong> —
+                смесь
+                пропана и бутана технических по ГОСТ Р 52087-2018, готовый сжиженный газ для отопления, АГЗС и
+                промышленности. Разница: ШФЛУ — сырьё, СПБТ — готовый продукт.</p>
+            </div>
+          </details>
+
+
+          <!-- ===== Блок 4: Безопасность ===== -->
+
+          <details class="faq-item" open>
+            <summary class="faq-question">
+              <span>Как не стать жертвой мошенников, выдающих себя за ЛК-Мотор?</span>
+              <i class="fas fa-chevron-down faq-chevron"></i>
+            </summary>
+            <div class="faq-answer">
+              <p>Чтобы защитить бизнес от действий мошенников, использующих реквизиты ООО «ЛК-Мотор», соблюдайте пять
+                правил:</p>
+              <ol>
+                <li><strong>Проверяйте сайт компании.</strong> Единственные подлинные контакты — <a
+                    href="tel:+78463002020">+7 (846) 300-20-20</a> и <a href="tel:+79171690779">+7 (917) 169-07-79</a> —
+                  указаны на официальном сайте <a href="https://lkmotor.ru" target="_blank"
+                    rel="noopener noreferrer">lkmotor.ru</a>. Сторонние ресурсы (например, прекративший работу сайт
+                  <strong>lk-motor.ru</strong> и аналогичные зеркала) создаются злоумышленниками.
+                </li>
+                <li><strong>Изучайте схему оплаты.</strong> Мошенники чаще всего предлагают договоры с условием
+                  постоплаты
+                  и пытаются оперативно получить товар без перечисления денег.</li>
+                <li><strong>Верифицируйте пакет документов.</strong> Злоумышленники используют поддельные печати,
+                  фальсифицированные подписи руководства и неактуальные паспортные данные директора.</li>
+                <li><strong>Подтверждайте полномочия сотрудников.</strong> Перепроверяйте имена менеджеров, ведущих
+                  переговоры от лица компании. Если в сделке фигурируют неизвестные лица — немедленно свяжитесь с
+                  головным
+                  офисом.</li>
+                <li><strong>Используйте прямую связь.</strong> При любых сомнениях до отгрузки товара самостоятельно
+                  позвоните по официальным телефонам или напишите на официальные адреса: <a
+                    href="mailto:info@lkmotor.ru">info@lkmotor.ru</a> и <a
+                    href="mailto:lk-motor.samara163@yandex.ru">lk-motor.samara163@yandex.ru</a> для подтверждения факта
+                  заключения договора.</li>
+              </ol>
+            </div>
+          </details>
+
+        </div>
+
+        <div class="faq-mirror-banner">
+          <div class="faq-mirror-content">
+            <button type="button" class="btn-submit open-faq-question-modal">
+              Задать свой вопрос <i class="fas fa-arrow-right" style="margin-left: 8px;"></i>
             </button>
           </div>
-          <p class="hero-subtitle">Надежный партнер с многолетним опытом</p>
-        </div>
-
-        <div class="hero-consult-card">
-          <span class="consult-badge"><i class="fas fa-headset"></i> Консультация</span>
-          <div class="consult-phones">
-            <a href="tel:+78463002020" class="hero-phone-link">
-              <i class="fas fa-phone-alt"></i> +7 (846) 300 20 20
-            </a>
-            <a href="tel:+79171690779" class="hero-phone-link">
-              <i class="fas fa-phone-alt"></i> +7 (917) 169 07 79
-            </a>
-            <a href="https://max.ru/u/f9LHodD0cOLJsu7I5qMBD4KpgdolJTNvL5m5hU5b4zmCQ5YHE50YPodtfIc" target="_blank"
-              rel="noopener noreferrer" class="hero-phone-link consult-social-link">
-              <span class="max-icon"></span> Написать в МАКС
-            </a>
-          </div>
-        </div>
-
-        <div class="hero-mirror-actions">
-          <a href="#services-transport" class="mirror-btn mirror-btn-left">
-            <span>Перевозка</span>
-            <i class="fas fa-chevron-down"></i>
-          </a>
-          <a href="#services-supply" class="mirror-btn mirror-btn-right">
-            <span>Поставка</span>
-            <i class="fas fa-chevron-down"></i>
-          </a>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== СЕКЦИЯ 1: ПЕРЕВОЗКА ===== -->
-  <section id="services-transport" class="transport-section">
-    <div class="wrap">
-      <div class="transport-container">
-
-        <div class="transport-info">
-          <h2 class="transport-title">Надежная перевозка опасных грузов</h2>
-          <p class="transport-subtitle">Доверяйте доставку профессионалам с проверенным репутацией опытом</p>
-
-          <ul class="features-list">
-            <li class="feature-item">
-              <div class="feature-icon">10+</div>
-              <div class="feature-text">
-                <strong>Более 10 лет на рынке</strong>
-                <span>Многолетний опыт успешных перевозок по всей стране</span>
-              </div>
-            </li>
-            <li class="feature-item">
-              <div class="feature-icon">98%</div>
-              <div class="feature-text">
-                <strong>98% выполненных доставок в срок</strong>
-                <span>Строгий контроль сроков и сохранности груза</span>
-              </div>
-            </li>
-            <li class="feature-item">
-              <div class="feature-icon">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"></path>
-                  <circle cx="12" cy="10" r="3"></circle>
-                </svg>
-              </div>
-              <div class="feature-text">
-                <strong>Транспортный баланс</strong>
-                <span>Оптимальные маршруты и быстрая подача транспорта</span>
-              </div>
-            </li>
-            <li class="feature-item">
-              <div class="feature-icon">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                  <polyline points="14 2 14 8 20 8"></polyline>
-                  <line x1="16" y1="13" x2="8" y2="13"></line>
-                  <line x1="16" y1="17" x2="8" y2="17"></line>
-                </svg>
-              </div>
-              <div class="feature-text">
-                <strong>Гибкие условия договора</strong>
-                <span>Подбор индивидуальных условий под ваши задачи</span>
-              </div>
-            </li>
-            <li class="feature-item">
-              <div class="feature-icon">15м</div>
-              <div class="feature-text">
-                <strong>Обработка заявок за 15 минут</strong>
-                <span>Оперативный расчет стоимости и консультация менеджера</span>
-              </div>
-            </li>
-            <li class="feature-item">
-              <div class="feature-icon">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                  <circle cx="12" cy="7" r="4"></circle>
-                </svg>
-              </div>
-              <div class="feature-text">
-                <strong>Индивидуальный подход</strong>
-                <span>Персональный менеджер для каждого клиента</span>
-              </div>
-            </li>
-          </ul>
-        </div>
-
-        <div class="transport-banner-wrapper">
-          <div class="transport-banner-card">
-            <img src="/img/avto.webp" alt="ЛК-Мотор" class="transport-banner-img">
-            <div class="transport-banner-content">
-              <h3>Нужен расчет стоимости?</h3>
-              <p>Оставьте заявку, и наш менеджер свяжется с вами в течение 15 минут</p>
-              <button type="button" class="btn-submit open-consult-modal">
-                Получить предложение <i class="fas fa-arrow-right" style="margin-left: 8px;"></i>
-              </button>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== СЕКЦИЯ 2: ПОСТАВКА ===== -->
-  <section id="services-supply" class="transport-section supply-section">
-    <div class="wrap">
-      <div class="transport-container">
-
-        <div class="transport-info">
-          <h2 class="transport-title">Оптовые поставки нефтепродуктов и СУГ</h2>
-          <p class="transport-subtitle">Прямые поставки СПБТ, ПБА, ШФЛУ и дизельного топлива Евро-5 от производителя
-          </p>
-
-          <ul class="features-list">
-            <li class="feature-item">
-              <div class="feature-icon"><i class="fas fa-certificate"></i></div>
-              <div class="feature-text">
-                <strong>Качество ГОСТ и Евро-5</strong>
-                <span>Паспорта качества завода-изготовителя с каждой партией</span>
-              </div>
-            </li>
-            <li class="feature-item">
-              <div class="feature-icon"><i class="fas fa-truck-moving"></i></div>
-              <div class="feature-text">
-                <strong>Собственный парк газовозов</strong>
-                <span>Оперативная отгрузка и доставка собственными бензовозами и газовозами</span>
-              </div>
-            </li>
-            <li class="feature-item">
-              <div class="feature-icon"><i class="fas fa-handshake"></i></div>
-              <div class="feature-text">
-                <strong>Прямые контракты</strong>
-                <span>Работаем напрямую с НПЗ и ГПЗ без посредников и наценок</span>
-              </div>
-            </li>
-            <li class="feature-item">
-              <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
-              <div class="feature-text">
-                <strong>Выгодные оптовые цены</strong>
-                <span>Гибкая шкала скидок в зависимости от объема партии</span>
-              </div>
-            </li>
-            <li class="feature-item">
-              <div class="feature-icon">24/7</div>
-              <div class="feature-text">
-                <strong>Бесперебойное снабжение</strong>
-                <span>Регулярные графики поставок для производств, АГЗС и предприятий</span>
-              </div>
-            </li>
-            <li class="feature-item">
-              <div class="feature-icon"><i class="fas fa-file-invoice-dollar"></i></div>
-              <div class="feature-text">
-                <strong>Отсрочка платежа</strong>
-                <span>Возможность индивидуальных условий оплаты для постоянных клиентов</span>
-              </div>
-            </li>
-          </ul>
-        </div>
-
-        <div class="transport-banner-wrapper">
-          <div class="transport-banner-card">
-            <img src="/img/avto.webp" alt="Поставка топлива" class="transport-banner-img">
-            <div class="transport-banner-content">
-              <h3>Нужен расчет поставки топлива?</h3>
-              <p>Оставьте заявку, и мы подготовим коммерческое предложение в течение 15 минут</p>
-              <button type="button" class="btn-submit open-supply-modal">
-                Получить предложение <i class="fas fa-arrow-right" style="margin-left: 8px;"></i>
-              </button>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== СЕКЦИЯ: НОВОСТИ ===== -->
-  <section class="news-section" id="news">
-    <div class="wrap">
-      <div class="news-header-wrap">
-        <div class="subtitle-tag">Отраслевой блог</div>
-        <h2 class="title">Новости</h2>
-        <p class="desc">Актуальные изменения законодательства, правила ДОПОГ и аналитика рынка поставок СУГ и светлых
-          нефтепродуктов</p>
-      </div>
-
-      <div class="news-slider-wrapper">
-        <div class="news-grid" id="homeNewsGrid"></div>
-      </div>
-
-      <div class="news-mirror-banner">
-        <canvas id="newsFlameCanvas" class="news-flame-canvas"></canvas>
-        <div class="news-mirror-content">
-          <a href="/news.html" class="news-mirror-btn">
-            <span>Посмотреть все новости</span>
-            <i class="fas fa-arrow-right"></i>
-          </a>
         </div>
       </div>
+    </section>
 
-    </div>
-  </section>
+    <!-- ===== СЕКЦИЯ: ВАКАНСИИ ===== -->
+    <section class="vacancies-section" id="vacancies">
+      <div class="wrap">
+        <div class="news-header-wrap">
+          <div class="subtitle-tag">Карьера в компании</div>
+          <h2 class="title">Вакансии в ООО «ЛК-Мотор»</h2>
+          <p class="desc">Присоединяйтесь к нашей команде профессионалов. Стабильная работа, достойная оплата и
+            официальное оформление</p>
+        </div>
 
-  <!-- ===== СЕКЦИЯ: ВАКАНСИИ ===== -->
-  <section class="vacancies-section" id="vacancies">
-    <div class="wrap">
-      <div class="news-header-wrap">
-        <div class="subtitle-tag">Карьера в компании</div>
-        <h2 class="title">Вакансии в ООО «ЛК-Мотор»</h2>
-        <p class="desc">Присоединяйтесь к нашей команде профессионалов. Стабильная работа, достойная оплата и
-          официальное оформление</p>
+        <div class="vacancies-grid" id="homeVacanciesGrid"></div>
+
       </div>
+    </section>
 
-      <div class="vacancies-grid" id="homeVacanciesGrid"></div>
+  </main>
 
-    </div>
-  </section>
 
   <!-- ===== ФУТЕР ===== -->
-  <div id="footer-placeholder"></div>
+  <!-- FOOTER_START -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- Колонка 1: Логотип и реквизиты (слева) -->
+        <div class="footer-col">
+          <a href="#top" class="footer-logo-link">
+            <img src="/img/logo2.png" width="140" height="40" alt="ООО «ЛК-Мотор»" class="footer-logo">
+          </a>
+          <p class="footer-desc">Оптовая торговля топливом</p>
+          <p class="footer-info">ОГРН 1075603000076 | ИНН 5603018575</p>
+        </div>
+
+        <!-- Колонка 2: Адрес и график (по центру) -->
+        <div class="footer-col footer-col-address">
+          <p>
+            <strong class="footer-label">Адрес:</strong>
+            <span data-address>г. Самара, ул. Крупской, 1А, этаж 3, комната 306</span>
+          </p>
+          <p>
+            <strong class="footer-label">Сопровождение транспортировки:</strong> 24/7
+          </p>
+          <p>
+            <strong class="footer-label">Режим работы офиса:</strong> Пн-Пт 9:00–18:00
+          </p>
+        </div>
+
+        <!-- Колонка 3: Контакты с иконками справа -->
+        <div class="footer-col footer-col-contacts">
+          <p>
+            <a href="tel:+78463002020" class="footer-contact-link">
+              +7 (846) 300 20 20 <i class="fas fa-phone-alt"></i>
+            </a>
+          </p>
+          <p>
+            <a href="tel:+79171690779" class="footer-contact-link">
+              +7 (917) 169 07 79 <i class="fas fa-phone-alt"></i>
+            </a>
+          </p>
+          <p>
+            <a href="mailto:info@lkmotor.ru" class="footer-contact-link">
+              info@lkmotor.ru <i class="fas fa-envelope"></i>
+            </a>
+          </p>
+          <p>
+            <a href="https://max.ru/u/f9LHodD0cOLJsu7I5qMBD4KpgdolJTNvL5m5hU5b4zmCQ5YHE50YPodtfIc" target="_blank"
+              rel="noopener noreferrer" class="footer-social-link">
+              <span class="max-icon"></span> Написать в МАКС
+            </a>
+          </p>
+        </div>
+
+      </div>
+
+      <div class="footer-docs">
+        <a href="/privacy.html" target="_blank" rel="noopener noreferrer" class="doc-link">
+          <i class="fas fa-shield-alt"></i> Политика обработки персональных данных
+        </a>
+        <span class="doc-divider">|</span>
+        <a href="/privacy.html#cookies" target="_blank" rel="noopener noreferrer" class="doc-link">
+          <i class="fas fa-cookie-bite"></i> Политика cookies
+        </a>
+        <span class="doc-divider">|</span>
+        <a href="/terms.html" target="_blank" rel="noopener noreferrer" class="doc-link">
+          <i class="fas fa-file-contract"></i> Пользовательское соглашение
+        </a>
+        <span class="doc-divider">|</span>
+        <a href="#" class="doc-link" data-action="open-cookie-settings">
+          <i class="fas fa-sliders-h"></i> Управление cookies
+        </a>
+      </div>
+
+      <div class="footer-copy">
+        <p>© 2026 LKMOTOR Все права защищены</p>
+      </div>
+    </div>
+  </footer>
+  <!-- FOOTER_END -->
 
   <script type="module" src="/src/burger.js"></script>
   <script type="module" src="/src/content-loader.js"></script>
@@ -394,38 +743,199 @@
   <script type="module" src="/src/modal-services.js"></script>
   <script type="module" src="/src/about.js"></script>
   <script type="module" src="/src/modal-wind.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js" defer></script>
+  <script type="module" src="/src/faq.js"></script>
+  <script type="module" src="/src/faq-modal.js"></script>
   <script type="module" src="/src/vacancies.js"></script>
-  <script type="module" src="/src/footer-loader.js"></script>
   <script type="module" src="/src/privacy-init.js"></script>
   <script type="module" src="/src/fraud-warning.js"></script>
+  <script type="module" src="/src/scroll-to-top.js"></script>
+  <script type="module" src="/src/chat-widget.js"></script>
 
+  <!-- ===== STRUCTURED DATA: LocalBusiness ===== -->
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
+  "@id": "https://lkmotor.ru/#organization",
   "name": "ООО «ЛК-Мотор»",
+  "alternateName": "ЛК-Мотор",
+  "description": "Оптовые поставки нефтепродуктов, СУГ, СПБТ, ПБА, ШФЛУ и дизельного топлива Евро-5. Перевозка опасных грузов по ДОПОГ собственным автопарком.",
   "image": "https://lkmotor.ru/img/logo2.png",
-  "@id": "https://lkmotor.ru/",
+  "logo": "https://lkmotor.ru/img/logo2.png",
   "url": "https://lkmotor.ru/",
   "telephone": "+7-846-300-20-20",
-  "priceRange": "RUB",
+  "email": "info@lkmotor.ru",
+  "priceRange": "₽₽",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "ул. Крупской, 1А, этаж 3, комната 306",
     "addressLocality": "Самара",
+    "addressRegion": "Самарская область",
     "postalCode": "443099",
     "addressCountry": "RU"
   },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 53.195873,
+    "longitude": 50.100193
+  },
+  "areaServed": {
+    "@type": "Country",
+    "name": "Россия"
+  },
   "openingHoursSpecification": {
     "@type": "OpeningHoursSpecification",
-    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
-    "opens": "08:00",
-    "closes": "20:00"
+    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    "opens": "09:00",
+    "closes": "18:00"
   },
-  "sameAs": ["https://lkmotor.ru"]
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+7-846-300-20-20",
+    "contactType": "customer service",
+    "areaServed": "RU",
+    "availableLanguage": "Russian"
+  }
 }
-</script>
+  </script>
+
+  <!-- ===== STRUCTURED DATA: FAQPage ===== -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Как стать вашим клиентом?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Четыре шага: (1) оставьте заявку через форму на сайте или позвоните по телефону +7 (846) 300-20-20; (2) менеджер уточнит потребности и подготовит коммерческое предложение; (3) согласуем условия, подписываем договор; (4) открываем доступ в личный кабинет для подачи заявок на отгрузку. Условия работы и заявки рассматриваются индивидуально."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Какие условия оплаты? Есть ли отсрочка?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Работаем с НДС и предоставляем полный пакет закрывающих документов: УПД, счёт-фактура, транспортная накладная (в том числе электронная). Формы оплаты: предоплата и отсрочка платежа для постоянных клиентов. Условия отсрочки (срок, обеспечение) определяются индивидуально и зависят от объёмов поставок и истории сотрудничества. Перед предоставлением отсрочки проводится проверка контрагента."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Как рассчитывается цена? Фиксируется ли она?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Цена зависит от четырёх факторов: объём партии, базис поставки, условия оплаты и текущая рыночная конъюнктура (биржевые индикаторы). В зависимости от вида договора фиксируется цена, скидка и иные условия сделки. Все цены указаны с НДС. Для долгосрочных контрактов возможна фиксация цены на согласованный период."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Работаете ли вы с юридическими лицами и ИП?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Да. ООО «ЛК-Мотор» работает только с юридическими лицами и индивидуальными предпринимателями по договору перевозки и договору купли-продажи/поставки. Работаем с НДС — предоставляем полный пакет закрывающих документов (УПД, счета-фактуры). Заключаем как долгосрочные контракты, так и разовые сделки. Для постоянных клиентов доступна отсрочка платежа."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Какой минимальный объём поставки?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Минимальный объём поставки — от 20 тонн или от 40 м³ (в зависимости от вида продукции и единицы измерения). Для постоянных клиентов возможны индивидуальные условия. Точный объём подтверждает персональный менеджер при согласовании заявки."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Есть ли у вас собственный автопарк?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Да. ООО «ЛК-Мотор» располагает собственным парком специализированных транспортных средств для перевозки опасных грузов, оснащённых системами навигации ГЛОНАСС/GPS и контроля безопасности. Современная техника и квалифицированные водители с действующими свидетельствами ДОПОГ позволяют гарантировать безопасный, своевременный и полностью автономный вывоз продукции. Это делает компанию надёжным партнёром для работы на условиях самовывоза."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Какие сроки доставки?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "По Самарской области — от 1 рабочего дня (в зависимости от расстояния). По России — от 2 до 7 дней в зависимости от региона и удалённости базиса отгрузки. Точный срок менеджер подтверждает при согласовании заявки. Срочные отгрузки — круглосуточно через дежурного менеджера."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Как вы обеспечиваете безопасность при перевозке опасных грузов?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Соблюдаем требования ДОПОГ/ADR в полном объёме: специально оборудованный транспорт с соответствующей маркировкой, водители со свидетельствами ДОПОГ, средства пожаротушения и нейтрализации, постоянный мониторинг маршрута, круглосуточное сопровождение. Все ТС проходят регулярный техосмотр и предрейсовый контроль."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Работаете ли вы по ДОПОГ/ADR?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Да. Перевозка опасных грузов осуществляется в строгом соответствии с Европейским соглашением о международной дорожной перевозке опасных грузов (ДОПОГ/ADR) и российскими правилами перевозки опасных грузов автомобильным транспортом. Все водители и транспорт имеют необходимые допуски и свидетельства."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Что такое «базис поставки» и какие они бывают?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Базис поставки — это место передачи продукции от поставщика к покупателю, где переходят права собственности и риски. Основные варианты: самовывоз со склада или завода-изготовителя, доставка до адреса клиента. Базис фиксируется в договоре и спецификации к каждой партии."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Какие виды топлива вы поставляете оптом?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ООО «ЛК-Мотор» поставляет оптом: СУГ (пропан-бутан), СПБТ по ГОСТ Р 52087-2018, ПБА (пропан-бутан автомобильный), ШФЛУ, дизельное топливо класса Евро-5, бензины АИ-92 и АИ-95, газовый конденсат. Поставки идут напрямую с НПЗ и ГПЗ без посредников. Полный перечень с условиями — в коммерческом предложении."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Соответствует ли ваша продукция ГОСТ и Евро-5?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Да. Дизельное топливо соответствует классу экологической безопасности Евро-5. СУГ и СПБТ — ГОСТ Р 52087-2018. Бензины — ГОСТ 32513-2013. Каждая партия сопровождается паспортом качества завода-изготовителя. Продукция отгружается напрямую с НПЗ и ГПЗ."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Какие документы на качество вы предоставляете?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "На каждую партию: паспорт качества завода-изготовителя и сертификаты соответствия (для продукции, подлежащей обязательной сертификации). По запросу клиента — акт отбора проб и протокол испытаний из аккредитованной лаборатории. Все документы передаются вместе с товарно-транспортной накладной."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Как проверяется качество топлива перед отгрузкой?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Контроль проходит на НПЗ/ГПЗ с оформлением паспорта качества: проверяется соответствие партии заявленным характеристикам, отбор проб фиксируется актом. По запросу клиента возможна независимая экспертиза в аккредитованной лаборатории."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Что такое ШФЛУ и СПБТ? В чём разница?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ШФЛУ — широкая фракция лёгких углеводородов, продукт переработки попутного нефтяного газа. Используется как сырьё для газоперерабатывающих заводов и нефтехимии. СПБТ — смесь пропана и бутана технических по ГОСТ Р 52087-2018, готовый сжиженный газ для отопления, АГЗС и промышленности. Разница: ШФЛУ — сырьё, СПБТ — готовый продукт."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Как не стать жертвой мошенников, выдающих себя за ЛК-Мотор?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Чтобы защитить бизнес от действий мошенников, использующих реквизиты ООО «ЛК-Мотор», соблюдайте пять правил: (1) Проверяйте сайт компании — единственные подлинные контакты +7 (846) 300-20-20 и +7 (917) 169-07-79 указаны на официальном сайте lkmotor.ru, а сторонние ресурсы (например, lk-motor.ru и аналогичные зеркала) создаются злоумышленниками. (2) Изучайте схему оплаты — мошенники предлагают договоры с постоплатой и пытаются получить товар без перечисления денег. (3) Верифицируйте пакет документов — злоумышленники используют поддельные печати, фальсифицированные подписи и неактуальные паспортные данные директора. (4) Подтверждайте полномочия сотрудников — перепроверяйте имена менеджеров. (5) Используйте прямую связь — при сомнениях позвоните по официальным телефонам или напишите на info@lkmotor.ru и lk-motor.samara163@yandex.ru до отгрузки товара."
+      }
+    }
+  ]
+}
+  </script>
 
   <!-- ===== МОДАЛЬНОЕ ОКНО КОНСУЛЬТАЦИИ ===== -->
   <div id="consultModal" class="consult-modal-backdrop" style="display: none;">
@@ -465,7 +975,7 @@
             <span>
               Я даю согласие <strong>ООО «ЛК-Мотор»</strong> на обработку моих персональных данных
               (имя, телефон) <strong>с целью консультации и расчёта стоимости</strong>
-              в соответствии с <a href="privacy.html" target="_blank">Политикой обработки персональных данных</a>
+              в соответствии с <a href="/privacy.html" target="_blank">Политикой обработки персональных данных</a>
             </span>
           </label>
         </div>
@@ -520,7 +1030,7 @@
             <span>
               Я даю согласие на обработку моих персональных данных (имя, телефон, опыт работы)
               <strong>с целью рассмотрения кандидатуры на вакансию</strong> в соответствии
-              с <a href="privacy.html" target="_blank">Политикой обработки персональных данных</a>
+              с <a href="/privacy.html" target="_blank">Политикой обработки персональных данных</a>
             </span>
           </label>
         </div>
@@ -571,7 +1081,7 @@
             <span>
               Я даю согласие на обработку моих персональных данных (имя, телефон, email)
               <strong>с целью подготовки коммерческого предложения</strong> в соответствии
-              с <a href="privacy.html" target="_blank">Политикой обработки персональных данных</a>
+              с <a href="/privacy.html" target="_blank">Политикой обработки персональных данных</a>
             </span>
           </label>
         </div>
@@ -618,7 +1128,7 @@
             <span>
               Я даю согласие на обработку моих персональных данных (имя, телефон, email)
               <strong>с целью подготовки коммерческого предложения</strong> в соответствии
-              с <a href="privacy.html" target="_blank">Политикой обработки персональных данных</a>
+              с <a href="/privacy.html" target="_blank">Политикой обработки персональных данных</a>
             </span>
           </label>
         </div>
@@ -704,6 +1214,83 @@
       </div>
     </div>
   </div>
+
+  <!-- ===== МОДАЛЬНОЕ ОКНО: ЗАДАТЬ ВОПРОС (ЧАВО) ===== -->
+  <div id="faqQuestionModal" class="consult-modal-backdrop" style="display: none;">
+    <div class="consult-modal-box">
+      <button type="button" class="consult-modal-close" id="faqQuestionModalClose" aria-label="Закрыть">&times;</button>
+
+      <div class="consult-header">
+        <h3 class="consult-title">Задать свой вопрос</h3>
+        <p class="consult-subtitle">Опишите ваш вопрос — специалист ответит в течение 15 минут</p>
+      </div>
+
+      <form id="faqQuestionForm">
+        <div class="consult-group">
+          <label for="faqName">Ваше имя *</label>
+          <input type="text" id="faqName" name="name" placeholder="Иван Иванов" required>
+        </div>
+
+        <div class="consult-group">
+          <label for="faqPhone">Номер телефона *</label>
+          <input type="tel" id="faqPhone" name="phone" placeholder="+7 (___) ___-__-__" required>
+        </div>
+
+        <div class="consult-group">
+          <label for="faqQuestion">Ваш вопрос *</label>
+          <textarea id="faqQuestion" name="question" rows="4" required
+            placeholder="Например: работаете ли вы с отсрочкой платежа для новых клиентов?"
+            style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px; font-family:inherit;"></textarea>
+        </div>
+
+        <div class="consult-agreement">
+          <label class="consult-checkbox-label">
+            <input type="checkbox" name="consent" required>
+            <span>
+              Я даю согласие <strong>ООО «ЛК-Мотор»</strong> на обработку моих персональных данных
+              (имя, телефон, текст вопроса) <strong>с целью ответа на обращение</strong>
+              в соответствии с <a href="/privacy.html" target="_blank">Политикой обработки персональных данных</a>
+            </span>
+          </label>
+        </div>
+
+        <div style="display:none;" aria-hidden="true">
+          <input type="text" name="website_trap" tabindex="-1" autocomplete="off">
+        </div>
+
+        <button type="submit" class="btn-consult-submit">
+          <i class="fas fa-paper-plane"></i> Отправить вопрос
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== ПЛАВАЮЩИЙ ЧАТ-БОТ ===== -->
+  <div id="chatWidget" class="chat-widget">
+    <!-- Кнопка открытия -->
+    <button id="chatToggleBtn" class="chat-toggle-btn" aria-label="Открыть чат">
+      <i class="fas fa-comment-dots"></i>
+    </button>
+
+    <!-- Окно чата -->
+    <div id="chatWindow" class="chat-window" style="display: none;">
+      <div class="chat-header">
+        <div>
+          <strong>Помощник ЛК-Мотор</strong>
+          <span>Онлайн-консультация</span>
+        </div>
+        <button id="chatCloseBtn" class="chat-close-btn" aria-label="Закрыть чат">&times;</button>
+      </div>
+      <div id="chatMessages" class="chat-messages">
+        <div class="message bot">Здравствуйте! Чем могу помочь? Спросите про поставки топлива или перевозку.</div>
+      </div>
+      <div class="chat-input-area">
+        <input type="text" id="chatInput" placeholder="Введите сообщение..." />
+        <button id="chatSendBtn" aria-label="Отправить"><i class="fas fa-paper-plane"></i></button>
+      </div>
+    </div>
+  </div>
+
 </body>
 
 </html>

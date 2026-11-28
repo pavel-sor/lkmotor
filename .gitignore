@@ -1,15 +1,13 @@
 # ===== Node =====
 node_modules/
-dist/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-# ===== Сборка Vite =====
+# ===== Сборка (если понадобится) =====
 dist/
-.vite/
 
 # ===== Переменные окружения =====
 .env
@@ -20,6 +18,7 @@ dist/
 data/*.db
 data/*.db-shm
 data/*.db-wal
+data/logs/
 data/news-data.json
 
 # ===== Логи безопасности =====
@@ -27,25 +26,9 @@ data/logs/
 logs/
 *.log
 
-# ===== Генерируемые статьи и картинки =====
-# Раскомментируй строки ниже, если НЕ хочешь версионировать
-# новости и загруженные картинки в git:
-# news/*.html
-# public/img/news-*
-
 # ===== Резервные копии =====
 *.bak
 *.bak.*
-package.json.bak
-package-lock.json.bak
-
-# ===== Тестовые артефакты =====
-fake.jpg
-fake-image.jpg
-real.png
-real.jpg
-
-# ===== Бэкапы БД вручную =====
 backup/
 backups/
 
@@ -61,9 +44,9 @@ Thumbs.db
 *.sln
 *.sw?
 
-# Cookies и экспорты
+# ===== Cookies и токены =====
 cookies.txt
-*.csv
+*.cookie
 
-# Случайные артефакты
-node
+# ===== Локальные артефакты =====
+*.local

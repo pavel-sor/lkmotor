@@ -20,10 +20,14 @@ document.addEventListener('DOMContentLoaded', () => {
   // IntersectionObserver: следит за секциями услуг
   // ========================================
   const sectionObserver = new IntersectionObserver((entries) => {
+    // ВАЖНО: если идёт начальное открытие или программная прокрутка — не трогаем
     if (isAutoScrolling) return;
 
     entries.forEach(entry => {
       const sec = entry.target;
+
+      // Дополнительная защита: не закрываем секцию, если она была открыта меньше 1.5 сек назад
+      if (sec.dataset.justOpened === '1') return;
 
       if (!entry.isIntersecting && sec.classList.contains('is-open')) {
         sec.classList.remove('is-open');
@@ -36,13 +40,10 @@ document.addEventListener('DOMContentLoaded', () => {
     rootMargin: '-115px 0px 0px 0px'
   });
 
-  sectionObserver.observe(secTransport);
-  sectionObserver.observe(secSupply);
-
   // ========================================
   // Открытие секции + плавная прокрутка
   // ========================================
-  function openService(targetSec, targetBtn, otherSec, otherBtn) {
+  function openService(targetSec, targetBtn, otherSec, otherBtn, skipScroll = false) {
     const realTargetSec = targetSec || document.getElementById('services-transport');
     const realOtherSec = otherSec || document.getElementById('services-supply');
     const realTargetBtn = targetBtn || document.querySelector('.mirror-btn-left');
@@ -51,15 +52,28 @@ document.addEventListener('DOMContentLoaded', () => {
     if (realOtherSec) realOtherSec.classList.remove('is-open');
     if (realOtherBtn) realOtherBtn.classList.remove('active');
 
-    if (realTargetSec) realTargetSec.classList.add('is-open');
+    if (realTargetSec) {
+      realTargetSec.classList.add('is-open');
+      // Помечаем: секция только что открыта — Observer её не трогает 1.5 сек
+      realTargetSec.dataset.justOpened = '1';
+      setTimeout(() => {
+        if (realTargetSec) delete realTargetSec.dataset.justOpened;
+      }, 1500);
+    }
     if (realTargetBtn) realTargetBtn.classList.add('active');
 
     isAutoScrolling = true;
     if (scrollLockTimer) clearTimeout(scrollLockTimer);
 
+    // Снимаем блокировку через 1.5 сек (хватит, чтобы Observer "успокоился")
+    scrollLockTimer = setTimeout(() => {
+      isAutoScrolling = false;
+    }, 1500);
+
+    const isSupply = realTargetSec && realTargetSec.id === 'services-supply';
+
     setTimeout(() => {
-      if (!realTargetSec) {
-        isAutoScrolling = false;
+      if (!realTargetSec || isSupply || skipScroll) {
         return;
       }
 
@@ -71,20 +85,23 @@ document.addEventListener('DOMContentLoaded', () => {
         top: offsetPosition,
         behavior: 'smooth'
       });
-
-      scrollLockTimer = setTimeout(() => {
-        isAutoScrolling = false;
-      }, 1000);
     }, 50);
   }
 
   // ========================================
   // Обработка прямого перехода по якорю
   // ========================================
+  // Обработка прямого перехода по якорю
   if (window.location.hash === '#services-transport') {
     setTimeout(() => openService(secTransport, btnTransport, secSupply, btnSupply), 300);
   } else if (window.location.hash === '#services-supply') {
     setTimeout(() => openService(secSupply, btnSupply, secTransport, btnTransport), 300);
+  }
+  // ОТКРЫТИЕ "ПЕРЕВОЗКИ" ПО УМОЛЧАНИЮ (без скролла)
+  else {
+    setTimeout(() => {
+      openService(secTransport, btnTransport, secSupply, btnSupply, true);
+    }, 100); // небольшая задержка, чтобы DOM точно прогрузился
   }
 
   // ========================================
@@ -198,5 +215,37 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
     });
+  });
+});
+
+// ========================================
+// ПРИНУДИТЕЛЬНОЕ ВОЗОБНОВЛЕНИЕ ФОНОВОГО ВИДЕО (для iOS Safari)
+// ========================================
+document.addEventListener('DOMContentLoaded', () => {
+  const video = document.querySelector('.hero-bg-video');
+  if (!video) return;
+
+  // 1. Возобновляем при возврате на страницу (из фона или другой вкладки)
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && video.paused) {
+      video.play().catch(() => {
+        // Если браузер всё равно блокирует — игнорируем ошибку
+      });
+    }
+  });
+
+  // 2. Возобновляем, если видео остановилось само (не по клику пользователя)
+  video.addEventListener('pause', () => {
+    // Небольшая задержка, чтобы не мешать пользователю, если он сам поставил на паузу
+    setTimeout(() => {
+      if (video.paused && !document.hidden) {
+        video.play().catch(() => { });
+      }
+    }, 300);
+  });
+
+  // 3. Принудительный старт после полной загрузки страницы
+  video.addEventListener('loadeddata', () => {
+    video.play().catch(() => { });
   });
 });

@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Все новости и публикации — ООО «ЛК-Мотор»</title>
+  <title>Новости логистики, аналитика рынка СУГ и правила ДОПОГ — ЛК-Мотор</title>
   <meta name="description"
-    content="Архив отраслевых новостей, изменений регламентов ДОПОГ, правил транспортировки СУГ и аналитики рынка нефтепродуктов от ООО «ЛК-Мотор»." />
+    content="Актуальные изменения законодательства, аналитика рынка светлых нефтепродуктов и правила перевозки опасных грузов. Отраслевой блог компании ЛК-Мотор." />
   <link rel="canonical" href="https://lkmotor.ru/news.html" />
 
   <link rel="icon" type="image/png" href="/img/logo-black.png" />
@@ -14,28 +14,15 @@
 
   <!-- Критичные — синхронно -->
   <link rel="stylesheet" href="/src/fonts.css" />
+  <link rel="stylesheet" href="/vendor/fontawesome.min.css" />
   <link rel="stylesheet" href="/src/theme.css" />
   <link rel="stylesheet" href="/src/header.css" />
   <link rel="stylesheet" href="/src/style.css" />
   <link rel="stylesheet" href="/src/news.css" />
   <link rel="stylesheet" href="/src/footer.css" />
   <link rel="stylesheet" href="/src/privacy-banner.css" />
-
-
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
-    crossorigin="anonymous" referrerpolicy="no-referrer" />
-
-  <!-- ===== CSP ===== -->
-  <meta http-equiv="Content-Security-Policy" content="
-    default-src 'self';
-    script-src 'self' https://mc.yandex.ru https://cdnjs.cloudflare.com;
-    style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com;
-    font-src 'self' https://cdnjs.cloudflare.com https://fonts.gstatic.com;
-    img-src 'self' data: https://mc.yandex.ru;
-    connect-src 'self' https://mc.yandex.ru;
-    frame-src 'self' https://mc.yandex.ru;
-  ">
+  <link rel="stylesheet" href="/src/scroll-to-top.css" />
+  <link rel="stylesheet" href="/src/chat-widget.css" />
 
   <meta name="format-detection" content="telephone=no">
 </head>
@@ -56,6 +43,13 @@
 
       <!-- Центральная навигация: Бургер -->
       <nav class="main-nav">
+        <button class="header-warning-btn" id="headerWarningBtn" aria-label="Осторожно, мошенники" type="button">
+          <i class="fas fa-exclamation-triangle"></i>
+        </button>
+        <a href="tel:+78463002020" class="header-phone-btn" title="Позвонить: +7 (846) 300 20 20"
+          aria-label="Позвонить">
+          <i class="fas fa-phone-alt"></i>
+        </a>
         <div class="about-burger-wrap" id="aboutBurgerWrap">
           <button class="about-burger-btn" id="aboutBurgerBtn" aria-label="Меню О нас" type="button">
             <span class="burger-lines">
@@ -68,7 +62,6 @@
           <ul class="about-dropdown-menu" id="aboutDropdownMenu">
             <li><a href="/about.html"><i class="fas fa-landmark"></i> О нас</a></li>
             <li><a href="/index.html#services-transport"><i class="fas fa-truck"></i> Услуги</a></li>
-            <li><a href="/news.html"><i class="fas fa-newspaper"></i> Новости</a></li>
             <li><a href="/index.html#vacancies"><i class="fas fa-user-tie"></i> Вакансии</a></li>
             <li><a href="/index.html#contact"><i class="fas fa-envelope"></i> Контакты</a></li>
           </ul>
@@ -77,7 +70,7 @@
 
       <!-- Правая часть: Вход в личный кабинет -->
       <div class="header-right">
-        <a href="/admin/login.html" class="header-login" title="Вход в личный кабинет">
+        <a href="https://lk.lkmotor.ru/login.html" class="header-login" title="Вход в личный кабинет">
           <i class="fas fa-user"></i>
         </a>
       </div>
@@ -115,13 +108,92 @@
   </main>
 
   <!-- ===== ФУТЕР ===== -->
-  <div id="footer-placeholder"></div>
+  <!-- FOOTER_START -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- Колонка 1: Логотип и реквизиты (слева) -->
+        <div class="footer-col">
+          <a href="#top" class="footer-logo-link">
+            <img src="/img/logo2.png" width="140" height="40" alt="ООО «ЛК-Мотор»" class="footer-logo">
+          </a>
+          <p class="footer-desc">Оптовая торговля топливом</p>
+          <p class="footer-info">ОГРН 1075603000076 | ИНН 5603018575</p>
+        </div>
+
+        <!-- Колонка 2: Адрес и график (по центру) -->
+        <div class="footer-col footer-col-address">
+          <p>
+            <strong class="footer-label">Адрес:</strong>
+            <span data-address>г. Самара, ул. Крупской, 1А, этаж 3, комната 306</span>
+          </p>
+          <p>
+            <strong class="footer-label">Сопровождение транспортировки:</strong> 24/7
+          </p>
+          <p>
+            <strong class="footer-label">Режим работы офиса:</strong> Пн-Пт 9:00–18:00
+          </p>
+        </div>
+
+        <!-- Колонка 3: Контакты с иконками справа -->
+        <div class="footer-col footer-col-contacts">
+          <p>
+            <a href="tel:+78463002020" class="footer-contact-link">
+              +7 (846) 300 20 20 <i class="fas fa-phone-alt"></i>
+            </a>
+          </p>
+          <p>
+            <a href="tel:+79171690779" class="footer-contact-link">
+              +7 (917) 169 07 79 <i class="fas fa-phone-alt"></i>
+            </a>
+          </p>
+          <p>
+            <a href="mailto:info@lkmotor.ru" class="footer-contact-link">
+              info@lkmotor.ru <i class="fas fa-envelope"></i>
+            </a>
+          </p>
+          <p>
+            <a href="https://max.ru/u/f9LHodD0cOLJsu7I5qMBD4KpgdolJTNvL5m5hU5b4zmCQ5YHE50YPodtfIc" target="_blank"
+              rel="noopener noreferrer" class="footer-social-link">
+              <span class="max-icon"></span> Написать в МАКС
+            </a>
+          </p>
+        </div>
+
+      </div>
+
+      <div class="footer-docs">
+        <a href="/privacy.html" target="_blank" rel="noopener noreferrer" class="doc-link">
+          <i class="fas fa-shield-alt"></i> Политика обработки персональных данных
+        </a>
+        <span class="doc-divider">|</span>
+        <a href="/privacy.html#cookies" target="_blank" rel="noopener noreferrer" class="doc-link">
+          <i class="fas fa-cookie-bite"></i> Политика cookies
+        </a>
+        <span class="doc-divider">|</span>
+        <a href="/terms.html" target="_blank" rel="noopener noreferrer" class="doc-link">
+          <i class="fas fa-file-contract"></i> Пользовательское соглашение
+        </a>
+        <span class="doc-divider">|</span>
+        <a href="#" class="doc-link" data-action="open-cookie-settings">
+          <i class="fas fa-sliders-h"></i> Управление cookies
+        </a>
+      </div>
+
+      <div class="footer-copy">
+        <p>© 2026 LKMOTOR Все права защищены</p>
+      </div>
+    </div>
+  </footer>
+  <!-- FOOTER_END -->
 
   <script type="module" src="/src/burger.js"></script>
   <script type="module" src="/src/news-page.js"></script>
-  <script type="module" src="/src/footer-loader.js"></script>
   <script type="module" src="/src/privacy-init.js"></script>
   <script type="module" src="/src/fraud-warning.js"></script>
+  <script type="module" src="/src/scroll-to-top.js"></script>
+  <script type="module" src="/src/chat-widget.js"></script>
 
   <!-- ===== МОДАЛЬНОЕ ОКНО: ОСТОРОЖНО, МОШЕННИКИ ===== -->
   <div id="fraudWarningModal" class="fraud-modal-backdrop" style="display: none;">
@@ -174,6 +246,34 @@
       </div>
     </div>
   </div>
+
+  <!-- ===== ПЛАВАЮЩИЙ ЧАТ-БОТ ===== -->
+  <div id="chatWidget" class="chat-widget">
+    <!-- Кнопка открытия -->
+    <button id="chatToggleBtn" class="chat-toggle-btn" aria-label="Открыть чат">
+      <i class="fas fa-comment-dots"></i>
+    </button>
+
+    <!-- Окно чата -->
+    <div id="chatWindow" class="chat-window" style="display: none;">
+      <div class="chat-header">
+        <div>
+          <strong>Помощник ЛК-Мотор</strong>
+          <span>Онлайн-консультация</span>
+        </div>
+        <button id="chatCloseBtn" class="chat-close-btn" aria-label="Закрыть чат">&times;</button>
+      </div>
+      <div id="chatMessages" class="chat-messages">
+        <div class="message bot">Здравствуйте! Чем могу помочь? Спросите про поставки топлива или перевозку.</div>
+      </div>
+      <div class="chat-input-area">
+        <input type="text" id="chatInput" placeholder="Введите сообщение..." />
+        <button id="chatSendBtn" aria-label="Отправить"><i class="fas fa-paper-plane"></i></button>
+      </div>
+    </div>
+  </div>
+
+
 </body>
 
 </html>

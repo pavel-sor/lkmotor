@@ -119,7 +119,7 @@ body {
   width: 48px;
   height: 48px;
   background-color: rgba(5, 60, 60, 0.08);
-  color: var(--color-primary-light, #00966a);
+  color: #046b4b;
   border-radius: 12px;
   display: flex;
   align-items: center;
@@ -132,7 +132,8 @@ body {
 .feature-icon svg,
 .feature-icon i {
   font-size: 20px;
-  stroke: var(--color-primary-light, #00966a);
+  stroke: #046b4b;
+  color: #046b4b;
 }
 
 .feature-text strong {

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Новость — ЛК-Мотор</title>
+  <meta name="description" content="Новости компании ЛК-Мотор" />
+  <link rel="canonical" href="https://lkmotor.ru/news-item.html" />
+
+  <link rel="icon" type="image/png" href="/img/logo-black.png" />
+  <link rel="shortcut icon" type="image/png" href="/img/logo-black.png" />
+
+  <!-- Критичные — синхронно -->
+  <link rel="stylesheet" href="/src/fonts.css" />
+  <link rel="stylesheet" href="/vendor/fontawesome.min.css" />
+  <link rel="stylesheet" href="/src/theme.css" />
+  <link rel="stylesheet" href="/src/header.css" />
+  <link rel="stylesheet" href="/src/style.css" />
+  <link rel="stylesheet" href="/src/news.css" />
+  <link rel="stylesheet" href="/src/footer.css" />
+  <link rel="stylesheet" href="/src/privacy-banner.css" />
+  <link rel="stylesheet" href="/src/scroll-to-top.css" />
+
+  <meta name="format-detection" content="telephone=no">
+</head>
+
+<body class="news-page-body">
+  <!-- ===== HEADER ===== -->
+  <header id="top" class="scrolled">
+    <div class="container header-flex">
+
+      <div class="header-left">
+        <div class="header-logo">
+          <a href="/index.html" class="logo-link">
+            <img class="logo" src="/img/logo2.png" alt="ЛК-Мотор">
+          </a>
+        </div>
+      </div>
+
+      <nav class="main-nav">
+        <div class="about-burger-wrap" id="aboutBurgerWrap">
+          <button class="about-burger-btn" id="aboutBurgerBtn" aria-label="Меню О нас" type="button">
+            <span class="burger-lines">
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+          </button>
+
+          <ul class="about-dropdown-menu" id="aboutDropdownMenu">
+            <li><a href="/about.html"><i class="fas fa-landmark"></i> О нас</a></li>
+            <li><a href="/index.html#services-transport"><i class="fas fa-truck"></i> Услуги</a></li>
+            <li><a href="/news.html"><i class="fas fa-newspaper"></i> Новости</a></li>
+            <li><a href="/index.html#vacancies"><i class="fas fa-user-tie"></i> Вакансии</a></li>
+            <li><a href="/index.html#contact"><i class="fas fa-envelope"></i> Контакты</a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="header-right">
+        <a href="https://lk.lkmotor.ru/login.html" class="header-login" title="Вход в личный кабинет">
+          <i class="fas fa-user"></i>
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ===== ОСНОВНОЙ КОНТЕНТ ===== -->
+  <main class="news-main-content">
+    <div class="new-container">
+
+      <div class="news-page-header news-page">
+        <nav class="breadcrumbs" aria-label="breadcrumb"
+          style="margin-bottom: 12px; font-size: 13px; color: var(--color-text-muted, #64748b);">
+          <a href="/index.html" style="color: inherit; text-decoration: none; transition: color 0.2s;">Главная</a>
+          <span style="margin: 0 8px; opacity: 0.5;">/</span>
+          <a href="/news.html" style="color: inherit; text-decoration: none; transition: color 0.2s;">Новости</a>
+          <span style="margin: 0 8px; opacity: 0.5;">/</span>
+          <span style="color: var(--color-accent-teal, #2edba5); font-weight: 500;" id="breadcrumbTitle">Новость</span>
+        </nav>
+        <span class="subtitle-tag" id="newsItemCategory">Законодательство</span>
+        <h1 class="title" id="newsItemTitle">Загрузка...</h1>
+        <p class="desc" id="newsItemDate"></p>
+      </div>
+
+      <!-- Новость -->
+      <article class="news-item-article" id="newsItemArticle" style="display: none;">
+        <div class="news-item-image-wrap" id="newsItemImageWrap" style="display: none;">
+          <img id="newsItemImage" class="news-item-image" alt="">
+        </div>
+        <div class="news-item-content" id="newsItemContent"></div>
+
+        <div class="news-item-actions" style="margin-top: 40px;">
+          <a href="/news.html" class="news-link-more">
+            <i class="fas fa-arrow-left"></i> Все новости
+          </a>
+        </div>
+      </article>
+
+      <div class="news-item-loading" id="newsItemLoading"
+        style="text-align: center; padding: 60px 20px; color: #64748b;">
+        Загрузка новости...
+      </div>
+
+      <div class="news-item-error" id="newsItemError"
+        style="display: none; text-align: center; padding: 60px 20px; color: #ef4444;">
+        Новость не найдена. <a href="/news.html" style="color: var(--color-primary-light);">Вернуться к списку</a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ===== ФУТЕР ===== -->
+  <!-- FOOTER_START -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-col">
+          <a href="#top" class="footer-logo-link">
+            <img src="/img/logo2.png" width="140" height="40" alt="ООО «ЛК-Мотор»" class="footer-logo">
+          </a>
+          <p class="footer-desc">Оптовая торговля топливом</p>
+          <p class="footer-info">ОГРН 1075603000076 | ИНН 5603018575</p>
+        </div>
+
+        <div class="footer-col footer-col-address">
+          <p>
+            <strong class="footer-label">Адрес:</strong>
+            <span data-address>г. Самара, ул. Крупской, 1А, этаж 3, комната 306</span>
+          </p>
+          <p>
+            <strong class="footer-label">Сопровождение транспортировки:</strong> 24/7
+          </p>
+          <p>
+            <strong class="footer-label">Режим работы офиса:</strong> Пн-Пт 9:00–18:00
+          </p>
+        </div>
+
+        <div class="footer-col footer-col-contacts">
+          <p>
+            <a href="tel:+78463002020" class="footer-contact-link">
+              +7 (846) 300 20 20 <i class="fas fa-phone-alt"></i>
+            </a>
+          </p>
+          <p>
+            <a href="tel:+79171690779" class="footer-contact-link">
+              +7 (917) 169 07 79 <i class="fas fa-phone-alt"></i>
+            </a>
+          </p>
+          <p>
+            <a href="mailto:info@lkmotor.ru" class="footer-contact-link">
+              info@lkmotor.ru <i class="fas fa-envelope"></i>
+            </a>
+          </p>
+          <p>
+            <a href="https://max.ru/u/f9LHodD0cOLJsu7I5qMBD4KpgdolJTNvL5m5hU5b4zmCQ5YHE50YPodtfIc" target="_blank"
+              rel="noopener noreferrer" class="footer-social-link">
+              <span class="max-icon"></span> Написать в МАКС
+            </a>
+          </p>
+        </div>
+
+      </div>
+
+      <div class="footer-docs">
+        <a href="/privacy.html" target="_blank" rel="noopener noreferrer" class="doc-link">
+          <i class="fas fa-shield-alt"></i> Политика обработки персональных данных
+        </a>
+        <span class="doc-divider">|</span>
+        <a href="/privacy.html#cookies" target="_blank" rel="noopener noreferrer" class="doc-link">
+          <i class="fas fa-cookie-bite"></i> Политика cookies
+        </a>
+        <span class="doc-divider">|</span>
+        <a href="/terms.html" target="_blank" rel="noopener noreferrer" class="doc-link">
+          <i class="fas fa-file-contract"></i> Пользовательское соглашение
+        </a>
+        <span class="doc-divider">|</span>
+        <a href="#" class="doc-link" data-action="open-cookie-settings">
+          <i class="fas fa-sliders-h"></i> Управление cookies
+        </a>
+      </div>
+
+      <div class="footer-copy">
+        <p>© 2026 LKMOTOR Все права защищены</p>
+      </div>
+    </div>
+  </footer>
+  <!-- FOOTER_END -->
+
+  <script type="module" src="/src/burger.js"></script>
+  <script type="module" src="/src/news-item.js"></script>
+  <script type="module" src="/src/privacy-init.js"></script>
+  <script src="/vendor/purify.min.js" defer></script>
+  <script type="module" src="/src/scroll-to-top.js"></script>
+</body>
+
+</html>

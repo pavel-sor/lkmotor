@@ -1,22 +1,22 @@
 /* ========================================
-   COOKIE-БАННЕР (табличка слева снизу)
+   COOKIE-БАННЕР (Компактный, во всю ширину)
    ======================================== */
 
 .cookie-banner {
   position: fixed;
-  bottom: 20px;
-  left: 20px;
-  width: 445px;
-  max-width: calc(100vw - 40px);
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  max-width: 100%;
   z-index: 9999;
-  background: rgba(5, 60, 60, 0.97);
+  background: rgba(5, 60, 60, 0.98);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(46, 219, 165, 0.3);
-  border-radius: 14px;
-  padding: 18px 20px;
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
-  transform: translateY(calc(100% + 40px));
+  border-top: 1px solid rgba(46, 219, 165, 0.4);
+  border-radius: 0;
+  padding: 10px 20px;
+  box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.3);
+  transform: translateY(100%);
   opacity: 0;
   transition: transform 0.35s ease, opacity 0.35s ease;
 }
@@ -28,44 +28,49 @@
 
 .cookie-banner-hiding {
   opacity: 0;
-  transform: translateY(calc(100% + 40px));
+  transform: translateY(100%);
   transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
+/* Контент в строку */
 .cookie-banner-content {
   display: flex;
-  flex-direction: column;
-  gap: 14px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
+/* Шрифт текста 8px */
 .cookie-banner-text {
   color: #ffffff;
-  font-size: 10px;
-  line-height: 1.5;
+  font-size: 8px;
+  line-height: 1.4;
   margin: 0;
+  flex: 1;
 }
 
 .cookie-banner-text a {
   color: #2edba5;
   text-decoration: underline;
-  transition: opacity 0.2s ease;
 }
 
 .cookie-banner-text a:hover {
   opacity: 0.8;
 }
 
+/* Кнопки */
 .cookie-banner-buttons {
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  justify-content: flex-start;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 .cookie-btn {
-  padding: 5px 10px;
-  border-radius: 8px;
-  font-size: 13px;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 11px;
   font-weight: 700;
   cursor: pointer;
   border: none;
@@ -81,32 +86,19 @@
 
 .cookie-btn-accept:hover {
   background: #4be8b8;
-  transform: translateY(-1px);
 }
 
 .cookie-btn-reject {
   background: transparent;
   color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.4);
 }
 
 .cookie-btn-reject:hover {
   background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.5);
 }
 
-.cookie-btn-settings {
-  background: transparent;
-  color: #2edba5;
-  border: 1px solid rgba(46, 219, 165, 0.4);
-}
-
-.cookie-btn-settings:hover {
-  background: rgba(46, 219, 165, 0.1);
-  border-color: #2edba5;
-}
-
-/* ===== Панель настроек cookie ===== */
+/* ===== Панель настроек (вызывается из футера) ===== */
 .cookie-settings-panel {
   position: fixed;
   bottom: 90px;
@@ -123,15 +115,8 @@
 }
 
 @keyframes cookiePanelIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .cookie-settings-panel h3 {
@@ -207,49 +192,24 @@
 }
 
 /* ===== Адаптив для мобильных ===== */
-@media (max-width: 600px) {
-  .cookie-banner {
-    left: 10px;
-    right: 10px;
-    bottom: 10px;
-    width: auto;
-    max-width: none;
-    padding: 14px 16px;
-  }
-
-  .cookie-banner-buttons {
-    width: 100%;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .cookie-btn {
-    width: 100%;
-    padding: 5px 5px;
-    font-size: 13px;
-  }
-
-
+@media (max-width: 900px) {
   .cookie-banner-content {
     flex-direction: column;
     align-items: stretch;
+    gap: 12px;
   }
 
   .cookie-banner-buttons {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    width: 100%;
+    justify-content: flex-start;
   }
+}
 
+@media (max-width: 600px) {
+  .cookie-banner-buttons {
+    flex-direction: column;
+  }
   .cookie-btn {
     width: 100%;
-  }
-
-  .cookie-settings-panel {
-    right: 10px;
-    left: 10px;
-    bottom: 10px;
-    width: auto;
+    padding: 10px;
   }
 }

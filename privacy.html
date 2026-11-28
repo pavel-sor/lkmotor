@@ -10,154 +10,77 @@
     <link rel="icon" type="image/png" href="/img/Vector.png">
     <link rel="shortcut icon" type="image/png" href="/img/Vector.png">
 
+    <!-- Стили -->
+    <link rel="stylesheet" href="/src/header.css" />
     <link rel="stylesheet" href="/src/fonts.css">
+    <link rel="stylesheet" href="/vendor/fontawesome.min.css" />
     <link rel="stylesheet" href="/src/theme.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <link rel="stylesheet" href="/src/footer.css">
+    <link rel="stylesheet" href="/src/privacy-banner.css">
+    <link rel="stylesheet" href="/src/legal.css">
+    <link rel="stylesheet" href="/src/scroll-to-top.css" />
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+    <meta name="format-detection" content="telephone=no">
 
-        body {
-            font-family: 'Manrope', Arial, Helvetica, sans-serif;
-            line-height: 1.8;
-            color: #1e293b;
-            background: #f1f5f9;
-            padding: 40px 20px;
-        }
-
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-            background: #ffffff;
-            padding: 50px 60px;
-            border-radius: 16px;
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
-        }
-
-        h1 {
-            color: #053c3c;
-            font-size: 32px;
-            border-bottom: 4px solid #00966a;
-            padding-bottom: 15px;
-            margin-bottom: 10px;
-        }
-
-        .update-date {
-            color: #64748b;
-            font-style: italic;
-            display: block;
-            margin-bottom: 30px;
-        }
-
-        h2 {
-            color: #0f172a;
-            font-size: 20px;
-            margin-top: 35px;
-            padding-top: 15px;
-            border-top: 1px solid #e2e8f0;
-        }
-
-        ul, ol {
-            padding-left: 25px;
-            margin: 10px 0;
-        }
-
-        li {
-            margin-bottom: 8px;
-        }
-
-        .highlight-box {
-            background: rgba(0, 150, 106, 0.08);
-            padding: 20px 25px;
-            border-left: 5px solid #00966a;
-            border-radius: 8px;
-            margin: 20px 0;
-        }
-
-        .highlight-box strong {
-            color: #053c3c;
-        }
-
-        .table-of-contents {
-            background: #f8fafc;
-            padding: 20px 25px;
-            border-radius: 10px;
-            margin: 20px 0;
-            border: 1px solid #e2e8f0;
-        }
-
-        .table-of-contents a {
-            color: #053c3c;
-            text-decoration: none;
-        }
-
-        .table-of-contents a:hover {
-            color: #00966a;
-            text-decoration: underline;
-        }
-
-        .back-link {
-            display: inline-block;
-            margin-top: 30px;
-            color: #053c3c;
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        .back-link:hover {
-            color: #00966a;
-            text-decoration: underline;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 15px 0;
-            font-size: 14px;
-        }
-
-        table th, table td {
-            padding: 10px;
-            border: 1px solid #e2e8f0;
-            text-align: left;
-            vertical-align: top;
-        }
-
-        table th {
-            background: #f8fafc;
-        }
-
-        a {
-            color: #00966a;
-        }
-
-        @media (max-width: 768px) {
-            .container {
-                padding: 25px 20px;
-            }
-
-            h1 {
-                font-size: 26px;
-            }
-
-            table {
-                font-size: 12px;
-            }
-
-            table th, table td {
-                padding: 6px;
-            }
-        }
-    </style>
 </head>
 
 <body>
 
-    <div class="container">
+    <!-- ===== HEADER ===== -->
+    <header id="top" class="scrolled">
+        <div class="container header-flex">
+
+            <!-- Левая часть: Логотип -->
+            <div class="header-left">
+                <div class="header-logo">
+                    <a href="#top" class="logo-link">
+                        <img class="logo" src="/img/logo2.png" width="140" height="40" alt="ЛК-Мотор">
+                    </a>
+                </div>
+            </div>
+
+            <!-- Центральная навигация: Чистый бургер «О нас» -->
+            <nav class="main-nav">
+                <button class="header-warning-btn" id="headerWarningBtn" aria-label="Осторожно, мошенники"
+                    type="button">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </button>
+                <a href="tel:+78463002020" class="header-phone-btn" title="Позвонить: +7 (846) 300 20 20"
+                    aria-label="Позвонить">
+                    <i class="fas fa-phone-alt"></i>
+                </a>
+                <div class="about-burger-wrap" id="aboutBurgerWrap">
+                    <button class="about-burger-btn" id="aboutBurgerBtn" aria-label="Меню О нас" type="button">
+                        <span class="burger-lines">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </span>
+                    </button>
+
+                    <!-- Выпадающий список пунктов -->
+                    <ul class="about-dropdown-menu" id="aboutDropdownMenu">
+                        <li><a href="/about.html"><i class="fas fa-landmark"></i> О нас</a></li>
+                        <li><a href="/index.html#services-transport"><i class="fas fa-truck"></i> Услуги</a></li>
+                        <li><a href="/news.html"><i class="fas fa-newspaper"></i> Новости</a></li>
+                        <li><a href="/index.html#vacancies"><i class="fas fa-user-tie"></i> Вакансии</a></li>
+                        <li><a href="/index.html#contact"><i class="fas fa-envelope"></i> Контакты</a></li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Правая часть: Вход в личный кабинет -->
+            <div class="header-right">
+                <a href="https://lk.lkmotor.ru/login.html" class="header-login" title="Вход в личный кабинет">
+                    <i class="fas fa-user"></i>
+                </a>
+            </div>
+
+        </div>
+    </header>
+
+    <div class="legal-container">
 
         <h1>Политика обработки персональных данных</h1>
         <span class="update-date">Актуальная редакция от 6 октября 2026 года</span>
@@ -193,7 +116,8 @@
             <li>Полное наименование: <strong>Общество с ограниченной ответственностью «ЛК-Мотор»</strong></li>
             <li>ОГРН: <strong>1075603000076</strong></li>
             <li>ИНН: <strong>5603018575</strong></li>
-            <li>Юридический адрес: <strong>443099, Самарская обл., г. Самара, ул. Крупской, 1А, этаж 3, комната 306</strong></li>
+            <li>Юридический адрес: <strong>443099, Самарская обл., г. Самара, ул. Крупской, 1А, этаж 3, комната
+                    306</strong></li>
             <li>Сайт: <strong>https://lkmotor.ru</strong></li>
         </ul>
 
@@ -203,11 +127,12 @@
 
         <div class="highlight-box">
             <ul style="margin: 0;">
-                <li><strong>Должность:</strong>Директор</li>
+                <li><strong>Должность:</strong> Директор</li>
                 <li><strong>ФИО:</strong> Сидоров Евгений Анатольевич</li>
                 <li><strong>Телефон:</strong> <a href="tel:+78463002020">+7 (846) 300-20-20</a></li>
                 <li><strong>Email:</strong> <a href="mailto:info@lkmotor.ru">info@lkmotor.ru</a></li>
-                <li><strong>Почтовый адрес для обращений:</strong> 443099, г. Самара, ул. Крупской, 1А, этаж 3, комната 306</li>
+                <li><strong>Почтовый адрес для обращений:</strong> 443099, г. Самара, ул. Крупской, 1А, этаж 3, комната
+                    306</li>
             </ul>
         </div>
 
@@ -310,8 +235,9 @@
         </ul>
 
         <p><strong>5.2.</strong> Для реализации прав направьте обращение на
-            <a href="mailto:privacy@lkmotor.ru">privacy@lkmotor.ru</a> с пометкой
-            «Запрос субъекта ПДн». Мы ответим в течение <strong>10 рабочих дней</strong>.</p>
+            <a href="mailto:info@lkmotor.ru">info@lkmotor.ru</a> с пометкой
+            «Запрос субъекта ПДн». Мы ответим в течение <strong>10 рабочих дней</strong>.
+        </p>
 
         <p><strong>5.3.</strong> Вы обязуетесь предоставлять достоверные данные и своевременно
             сообщать об их изменениях.</p>
@@ -352,7 +278,8 @@
 
         <p><strong>6.2.</strong> Аналитические и маркетинговые cookie загружаются только
             <strong>после вашего согласия</strong>, которое вы даёте через cookie-баннер при
-            первом посещении сайта. Срок хранения согласия — 12 месяцев.</p>
+            первом посещении сайта. Срок хранения согласия — 12 месяцев.
+        </p>
 
         <p><strong>6.3.</strong> Вы можете изменить или отозвать согласие в любой момент:</p>
         <ul>
@@ -362,6 +289,12 @@
 
         <p><strong>6.4.</strong> Отключение технических cookie может привести к неработоспособности
             отдельных функций сайта.</p>
+
+        <p><strong>6.5.</strong> Факт предоставления или отзыва согласия на аналитические
+            и маркетинговые cookie фиксируется Оператором в обезличенном виде (хеш IP-адреса,
+            хеш User-Agent, дата, версия политики) в течение 13 месяцев — для подтверждения
+            законности обработки по запросу субъекта или уполномоченного органа.
+            Сам IP-адрес в открытом виде не хранится.</p>
 
         <h2 id="storage">7. Сроки хранения и удаление данных</h2>
 
@@ -384,7 +317,7 @@
             которых обязательно по закону.</p>
 
         <p><strong>7.4.</strong> Вы можете запросить удаление своих данных в любой момент,
-            направив письмо на <a href="mailto:privacy@lkmotor.ru">privacy@lkmotor.ru</a>
+            направив письмо на <a href="mailto:info@lkmotor.ru">info@lkmotor.ru</a>
             с темой «Удаление персональных данных».</p>
 
         <h2 id="security">8. Меры защиты</h2>
@@ -438,7 +371,8 @@
         <h2 id="changes">10. Изменения политики</h2>
 
         <p><strong>10.1.</strong> Актуальная версия Политики всегда доступна по адресу:
-            <a href="https://lkmotor.ru/privacy.html">https://lkmotor.ru/privacy.html</a>.</p>
+            <a href="https://lkmotor.ru/privacy.html">https://lkmotor.ru/privacy.html</a>.
+        </p>
 
         <p><strong>10.2.</strong> При изменении Политики мы обновляем дату редакции в начале
             документа. Продолжение использования сайта после изменений означает согласие
@@ -448,7 +382,7 @@
 
         <p><strong>По любым вопросам обработки персональных данных:</strong></p>
         <ul>
-            <li>Email: <a href="mailto:privacy@lkmotor.ru">privacy@lkmotor.ru</a>
+            <li>Email: <a href="mailto:privacy@lkmotor.ru">info@lkmotor.ru</a>
                 (тема письма: «Запрос субъекта ПДн»)</li>
             <li>Почтовый адрес: 443099, г. Самара, ул. Крупской, 1А, этаж 3, комната 306,
                 с пометкой «Ответственному за обработку ПДн»</li>
@@ -461,12 +395,91 @@
 
         <a href="/" class="back-link">&larr; Вернуться на главную страницу</a>
 
-        <div
-            style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #e2e8f0; text-align: center; color: #64748b; font-size: 14px;">
-            <p>© 2026 ООО «ЛК-Мотор». Все права защищены.</p>
-        </div>
-
     </div>
+
+    <!-- ===== ФУТЕР ===== -->
+    <!-- FOOTER_START -->
+    <footer class="site-footer" id="contact">
+        <div class="container">
+            <div class="footer-grid">
+
+                <!-- Колонка 1: Логотип и реквизиты (слева) -->
+                <div class="footer-col">
+                    <a href="#top" class="footer-logo-link">
+                        <img src="/img/logo2.png" width="140" height="40" alt="ООО «ЛК-Мотор»" class="footer-logo">
+                    </a>
+                    <p class="footer-desc">Оптовая торговля топливом</p>
+                    <p class="footer-info">ОГРН 1075603000076 | ИНН 5603018575</p>
+                </div>
+
+                <!-- Колонка 2: Адрес и график (по центру) -->
+                <div class="footer-col footer-col-address">
+                    <p>
+                        <strong class="footer-label">Адрес:</strong>
+                        <span data-address>г. Самара, ул. Крупской, 1А, этаж 3, комната 306</span>
+                    </p>
+                    <p>
+                        <strong class="footer-label">Сопровождение транспортировки:</strong> 24/7
+                    </p>
+                    <p>
+                        <strong class="footer-label">Режим работы офиса:</strong> Пн-Пт 9:00–18:00
+                    </p>
+                </div>
+
+                <!-- Колонка 3: Контакты с иконками справа -->
+                <div class="footer-col footer-col-contacts">
+                    <p>
+                        <a href="tel:+78463002020" class="footer-contact-link">
+                            +7 (846) 300 20 20 <i class="fas fa-phone-alt"></i>
+                        </a>
+                    </p>
+                    <p>
+                        <a href="tel:+79171690779" class="footer-contact-link">
+                            +7 (917) 169 07 79 <i class="fas fa-phone-alt"></i>
+                        </a>
+                    </p>
+                    <p>
+                        <a href="mailto:info@lkmotor.ru" class="footer-contact-link">
+                            info@lkmotor.ru <i class="fas fa-envelope"></i>
+                        </a>
+                    </p>
+                    <p>
+                        <a href="https://max.ru/u/f9LHodD0cOLJsu7I5qMBD4KpgdolJTNvL5m5hU5b4zmCQ5YHE50YPodtfIc"
+                            target="_blank" rel="noopener noreferrer" class="footer-social-link">
+                            <span class="max-icon"></span> Написать в МАКС
+                        </a>
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="footer-docs">
+                <a href="/privacy.html" target="_blank" rel="noopener noreferrer" class="doc-link">
+                    <i class="fas fa-shield-alt"></i> Политика обработки персональных данных
+                </a>
+                <span class="doc-divider">|</span>
+                <a href="/privacy.html#cookies" target="_blank" rel="noopener noreferrer" class="doc-link">
+                    <i class="fas fa-cookie-bite"></i> Политика cookies
+                </a>
+                <span class="doc-divider">|</span>
+                <a href="/terms.html" target="_blank" rel="noopener noreferrer" class="doc-link">
+                    <i class="fas fa-file-contract"></i> Пользовательское соглашение
+                </a>
+                <span class="doc-divider">|</span>
+                <a href="#" class="doc-link" data-action="open-cookie-settings">
+                    <i class="fas fa-sliders-h"></i> Управление cookies
+                </a>
+            </div>
+
+            <div class="footer-copy">
+                <p>© 2026 LKMOTOR Все права защищены</p>
+            </div>
+        </div>
+    </footer>
+    <!-- FOOTER_END -->
+    <script type="module" src="/src/burger.js"></script>
+    <script type="module" src="/src/privacy-init.js"></script>
+    <script type="module" src="/src/scroll-to-top.js"></script>
 
 </body>
 

@@ -446,3 +446,41 @@ body.fraud-modal-open {
     margin-right: 8px;
   }
 }
+
+/* ===== ИКОНКА ТЕЛЕФОНА В ШАПКЕ ===== */
+.header-phone-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin-right: 12px;
+  padding: 0;
+  background: rgba(46, 219, 165, 0.12);
+  border: 1px solid rgba(46, 219, 165, 0.4);
+  border-radius: 50%;
+  color: var(--color-accent-teal, #2edba5);
+  font-size: 15px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  flex-shrink: 0;
+}
+
+.header-phone-btn:hover {
+  background: rgba(46, 219, 165, 0.3);
+  border-color: var(--color-accent-teal, #2edba5);
+  color: #ffffff;
+  transform: scale(1.1);
+  box-shadow: 0 0 15px rgba(46, 219, 165, 0.4);
+}
+
+/* На мобильных — чуть меньше */
+@media (max-width: 600px) {
+  .header-phone-btn {
+    width: 30px;
+    height: 30px;
+    font-size: 13px;
+    margin-right: 8px;
+  }
+}

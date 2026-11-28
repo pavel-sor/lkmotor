@@ -90,16 +90,16 @@
     // ========================================
     // Создание баннера (две кнопки: «Принять» / «Отклонить»)
     // ========================================
-  function createCookieBanner() {
-    if (document.getElementById('cookieConsentBanner')) return;
+    function createCookieBanner() {
+        if (document.getElementById('cookieConsentBanner')) return;
 
-    const banner = document.createElement('div');
-    banner.id = 'cookieConsentBanner';
-    banner.className = 'cookie-banner';
-    banner.setAttribute('role', 'region');
-    banner.setAttribute('aria-label', 'Уведомление об использовании cookie');
+        const banner = document.createElement('div');
+        banner.id = 'cookieConsentBanner';
+        banner.className = 'cookie-banner';
+        banner.setAttribute('role', 'region');
+        banner.setAttribute('aria-label', 'Уведомление об использовании cookie');
 
-    banner.innerHTML = `
+        banner.innerHTML = `
   <div class="cookie-banner-content">
     <p class="cookie-banner-text">
         ООО «ЛК-Мотор» использует cookie для работы сайта и анализа посещаемости.
@@ -123,31 +123,31 @@
   </div>
 `;
 
-    document.body.appendChild(banner);
+        document.body.appendChild(banner);
 
-    // Небольшая задержка для плавного появления
-    requestAnimationFrame(() => banner.classList.add('show'));
+        // Небольшая задержка для плавного появления
+        requestAnimationFrame(() => banner.classList.add('show'));
 
-    // «Принять все» — согласие на технические + аналитические + маркетинговые
-    document.getElementById('cookieAcceptAll')?.addEventListener('click', () => {
-        const consent = { necessary: true, analytics: true, marketing: true };
-        saveConsent(consent);
-        applyConsent(consent);
-        removeBanner();
-    });
+        // «Принять все» — согласие на технические + аналитические + маркетинговые
+        document.getElementById('cookieAcceptAll')?.addEventListener('click', () => {
+            const consent = { necessary: true, analytics: true, marketing: true };
+            saveConsent(consent);
+            applyConsent(consent);
+            removeBanner();
+        });
 
-    // «Отклонить все» — только технические cookie
-    document.getElementById('cookieRejectAll')?.addEventListener('click', () => {
-        const consent = { necessary: true, analytics: false, marketing: false };
-        saveConsent(consent);
-        applyConsent(consent);
-        removeBanner();
-    });
+        // «Отклонить все» — только технические cookie
+        document.getElementById('cookieRejectAll')?.addEventListener('click', () => {
+            const consent = { necessary: true, analytics: false, marketing: false };
+            saveConsent(consent);
+            applyConsent(consent);
+            removeBanner();
+        });
 
-    // «Настроить» — открываем панель настроек
-    document.getElementById('cookieOpenSettings')?.addEventListener('click', () => {
-        openSettingsPanel();
-    });
+        // «Настроить» — открываем панель настроек
+        document.getElementById('cookieOpenSettings')?.addEventListener('click', () => {
+            openSettingsPanel();
+        });
     }
 
     // ========================================
@@ -278,8 +278,8 @@
 
             window.ym(YANDEX_METRIKA_ID, 'init', {
                 ssr: true,
-                webvisor: true,
-                clickmap: true,
+                webvisor: false,      // ← ОТКЛЮЧЕНО (запись действий пользователя — ПДн)
+                clickmap: false,      // ← ОТКЛЮЧЕНО (карта кликов — ПДн)
                 ecommerce: "dataLayer",
                 referrer: document.referrer,
                 url: location.href,
@@ -332,27 +332,27 @@
     // ========================================
     // Блокировка аналитики при отказе
     // ========================================
- function blockAnalytics() {
-    // 1. Останавливаем сбор данных, если Метрика уже была загружена
-    if (window.ym && YANDEX_METRIKA_ID) {
-        try { window.ym(YANDEX_METRIKA_ID, 'destroy'); } catch (e) { /* ignore */ }
+    function blockAnalytics() {
+        // 1. Останавливаем сбор данных, если Метрика уже была загружена
+        if (window.ym && YANDEX_METRIKA_ID) {
+            try { window.ym(YANDEX_METRIKA_ID, 'destroy'); } catch (e) { /* ignore */ }
+        }
+
+        // 2. Физически удаляем тег <script> Метрики из DOM
+        document.querySelectorAll('script[src*="mc.yandex.ru"]').forEach(s => s.remove());
+        document.querySelectorAll('script[src*="googletagmanager.com"]').forEach(s => s.remove());
+
+        // 3. Удаляем cookies аналитики
+        ['_ym_uid', '_ym_d', '_ym_isad', '_ym_visorc', '_ym_retryReqs',
+            'yandexuid', 'ymex', '_ga', '_gid', '_gat'].forEach(name => {
+                document.cookie = `${name}=; Max-Age=-99999999; path=/; domain=${location.hostname}`;
+                document.cookie = `${name}=; Max-Age=-99999999; path=/; domain=.${location.hostname}`;
+            });
+
+        // 4. Сбрасываем флаг, чтобы при повторном согласии Метрика загрузилась заново
+        window.__ymLoaded = false;
+        window.__gaLoaded = false;
     }
-
-    // 2. Физически удаляем тег <script> Метрики из DOM
-    document.querySelectorAll('script[src*="mc.yandex.ru"]').forEach(s => s.remove());
-    document.querySelectorAll('script[src*="googletagmanager.com"]').forEach(s => s.remove());
-
-    // 3. Удаляем cookies аналитики
-    ['_ym_uid', '_ym_d', '_ym_isad', '_ym_visorc', '_ym_retryReqs',
-        'yandexuid', 'ymex', '_ga', '_gid', '_gat'].forEach(name => {
-        document.cookie = `${name}=; Max-Age=-99999999; path=/; domain=${location.hostname}`;
-        document.cookie = `${name}=; Max-Age=-99999999; path=/; domain=.${location.hostname}`;
-    });
-
-    // 4. Сбрасываем флаг, чтобы при повторном согласии Метрика загрузилась заново
-    window.__ymLoaded = false;
-    window.__gaLoaded = false;
-}
 
     function blockMarketing() {
         ['_fbp', '_gcl_au', 'VK_Retargeting'].forEach(name => {

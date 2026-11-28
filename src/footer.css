@@ -2,6 +2,13 @@
    СТИЛИ ФУТЕРА — footer.css
    ======================================== */
 
+/* Контейнер внутри футера */
+.site-footer .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
 .site-footer {
   background-color: var(--color-primary, #053c3c);
   color: var(--color-text-white, #ffffff);
@@ -182,4 +189,3 @@
   .doc-divider { display: none; }
   .footer-docs { flex-direction: column; gap: 10px; }
 }
-

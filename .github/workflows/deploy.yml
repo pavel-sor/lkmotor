@@ -1,8 +1,8 @@
-name: Deploy to Beget VPS
+name: Deploy site to Beget VPS
 
 on:
   push:
-    branches: [ main ] # Или master, в зависимости от вашей ветки
+    branches: [ main ]
 
 jobs:
   deploy:
@@ -11,21 +11,25 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Deploy via SSH
+      - name: Sync files to server
+        uses: burnett01/rsync-deployments@7.0.1
+        with:
+          switches: -avz --delete --exclude '.env' --exclude 'data' --exclude 'node_modules'
+          path: ./
+          remote_path: /var/www/lkmotor.ru/
+          remote_host: ${{ secrets.VPS_HOST }}
+          remote_user: ${{ secrets.VPS_USER }}
+          remote_key: ${{ secrets.VPS_SSH_KEY }}
+
+      - name: Install deps and restart
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
           script: |
-            # Перейдите в папку проекта на сервере
-            cd /var/www/my-lk-app
-            
-            # Обновите код из GitHub
-            git pull origin main
-            
-            # Установите зависимости (если нужно)
-            npm install --production
-            
-            # Перезапустите приложение (если используете PM2)
-            pm2 restart my-lk-app || pm2 start server.js --name "my-lk-app"
+            cd /var/www/lkmotor.ru
+            npm install --omit=dev
+            pm2 restart lkmotor --update-env
+            sleep 2
+            curl -fsI http://127.0.0.1:3000/ > /dev/null && echo "SITE OK" || (echo "SITE DOWN" && pm2 logs lkmotor --lines 20 --nostream && exit 1)

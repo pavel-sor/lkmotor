@@ -87,7 +87,7 @@ function initVacancyDescModal() {
     titleEl.textContent = vacancy.title || 'Вакансия';
     subtitleEl.textContent = vacancy.details || '';
     // Если DOMPurify подключён — санитизируем, иначе fallback на innerHTML
-    const rawDesc = vacancy.desc || '<p>Описание скоро появится.</p>';
+    const rawDesc = vacancy.description || vacancy.desc || '<p>Описание скоро появится.</p>';
     contentEl.innerHTML = window.DOMPurify
       ? window.DOMPurify.sanitize(rawDesc)
       : rawDesc;
